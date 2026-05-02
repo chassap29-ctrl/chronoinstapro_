@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chrono Insta Pro">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231A1A1A'/><circle cx='18' cy='50' r='8' fill='%23E8940A'/><text x='32' y='57' font-family='Georgia,serif' font-size='22' font-weight='900' fill='white'>CIP</text></svg>">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Chrono%20Insta%20Pro%22%2C%22short_name%22%3A%22Chrono%20Insta%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231A1A1A%22%2C%22theme_color%22%3A%22%231A1A1A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Crect%20width%3D'100'%20height%3D'100'%20rx%3D'20'%20fill%3D'%231A1A1A'%2F%3E%3Ccircle%20cx%3D'18'%20cy%3D'50'%20r%3D'8'%20fill%3D'%23E8940A'%2F%3E%3Ctext%20x%3D'32'%20y%3D'57'%20font-family%3D'Georgia%2Cserif'%20font-size%3D'22'%20font-weight%3D'900'%20fill%3D'white'%3ECIP%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrono Insta Pro — Ton outil de contenu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --orange:#E8940A;--orange-light:#FDF3E3;--orange-dark:#C47A08;
+  --black:#1A1A1A;--cream:#F7F2EB;--cream-dark:#EDE6D8;
+  --white:#fff;--grey:#7A7A7A;--grey-light:#CCC;
+  --green:#4CAF50;--green-light:#E8F5E9;--red:#E53935;
+}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--black);min-height:100vh}
+.header{background:var(--black);border-bottom:3px solid var(--orange);padding:13px 20px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-dot{width:8px;height:8px;background:var(--orange);border-radius:50%}
+.header-title{font-weight:900;font-size:12px;color:var(--white);letter-spacing:1.5px;text-transform:uppercase}
+.header-sub{font-size:9px;color:var(--orange);font-weight:600}
+.header-user{font-size:11px;color:var(--grey)}
+.hero{background:var(--black);padding:32px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;left:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(232,148,10,.12) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(232,148,10,.12);border:1px solid rgba(232,148,10,.3);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:Georgia,serif;font-size:26px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:8px}
+.hero h1 span{color:var(--orange);font-style:italic}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.5);max-width:460px;margin:0 auto;line-height:1.8}
+.tabs{background:var(--white);border-bottom:1px solid var(--cream-dark);position:sticky;top:52px;z-index:99;overflow-x:auto}
+.tabs-inner{max-width:680px;margin:0 auto;display:flex}
+.tab-btn{flex:1;padding:11px 6px;border:none;background:transparent;border-bottom:2px solid transparent;color:var(--grey);font-size:10px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:system-ui,-apple-system,sans-serif;transition:all .15s;white-space:nowrap}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange)}
+.tab-icon{font-size:15px}
+.main{max-width:680px;margin:0 auto;padding:24px 16px 80px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.card{background:var(--white);border-radius:14px;padding:20px 18px;border:1px solid var(--cream-dark);margin-bottom:14px;box-shadow:0 2px 10px rgba(26,26,26,.05)}
+.card.accent{border-left:4px solid var(--orange)}
+.section-tag{font-size:10px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.page-title{font-size:20px;font-weight:900;color:var(--black);margin-bottom:6px}
+.page-sub{font-size:13px;color:var(--grey);line-height:1.6;margin-bottom:18px}
+.field{margin-bottom:13px}
+.lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--black);margin-bottom:7px;display:flex;gap:6px;align-items:center}
+.lbl-hint{font-size:10px;color:var(--grey);font-weight:400;text-transform:none;letter-spacing:0}
+input[type=text],input[type=email],textarea,select{width:100%;padding:10px 13px;border:1.5px solid var(--cream-dark);border-radius:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;color:var(--black);background:var(--cream);outline:none;box-sizing:border-box;transition:border-color .15s}
+input[type=text]:focus,input[type=email]:focus,textarea:focus,select:focus{border-color:var(--orange);background:var(--white)}
+textarea{resize:vertical;line-height:1.6}
+.color-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.color-item{display:flex;flex-direction:column;align-items:center;gap:5px}
+.color-item label{font-size:9px;color:var(--grey)}
+input[type=color]{width:46px;height:46px;border-radius:10px;border:2px solid var(--cream-dark);cursor:pointer;padding:3px}
+.color-swatch{width:36px;height:36px;border-radius:8px;border:1px solid var(--cream-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{padding:8px 16px;border-radius:20px;border:1.5px solid var(--cream-dark);background:var(--cream);color:var(--black);font-size:12px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s;font-family:system-ui,-apple-system,sans-serif}
+.chip.selected{background:var(--orange);border-color:var(--orange);color:var(--white);box-shadow:0 2px 8px rgba(232,148,10,.3)}
+.chip:hover:not(.selected){border-color:var(--orange);color:var(--orange)}
+.hook-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:8px;cursor:pointer;border:1.5px solid var(--cream-dark);background:var(--cream);margin-bottom:8px;transition:all .15s}
+.hook-row.selected{border-color:var(--orange);background:var(--orange-light)}
+.hook-row-title{font-size:12px;font-weight:600;color:var(--black)}
+.hook-row.selected .hook-row-title{color:var(--orange-dark)}
+.hook-row-ex{font-size:11px;color:var(--grey);font-style:italic}
+.hr{border:none;border-top:1px solid var(--cream-dark);margin:18px 0}
+.btn{padding:13px 20px;border-radius:10px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:var(--orange);color:var(--white);box-shadow:0 3px 14px rgba(232,148,10,.35);width:100%}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-primary:disabled{background:var(--grey-light);cursor:not-allowed;box-shadow:none}
+.btn-dark{background:var(--black);color:var(--white);width:100%}
+.btn-copy{flex:1;padding:11px 16px;background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:8px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:700;color:var(--black);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-copy.copied{background:var(--green-light);border-color:var(--green);color:#2E7D32}
+.alert-warning{background:var(--orange-light);border:1.5px solid var(--orange);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--orange-dark);font-weight:600;line-height:1.6}
+.alert-success{background:var(--green-light);border:1px solid var(--green);border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:12px;color:#2E7D32;font-weight:600;display:flex;align-items:center;gap:6px}
+.prompt-box{background:var(--cream);border-radius:10px;padding:14px;font-size:12px;line-height:1.8;white-space:pre-wrap;color:var(--black);border:1px solid var(--cream-dark);max-height:300px;overflow-y:auto;margin-bottom:12px}
+.prompt-actions{display:flex;gap:8px}
+.planning-item{display:flex;gap:12px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--cream-dark)}
+.planning-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.planning-icon{font-size:18px;flex-shrink:0}
+.save-row{display:flex;align-items:center;gap:12px}
+.save-badge{font-size:11px;color:var(--grey);display:flex;align-items:center;gap:4px}
+.save-badge.ok{color:var(--green)}
+/* ONBOARDING */
+.onboarding-step{background:var(--white);border-radius:14px;padding:18px;border:1.5px solid var(--cream-dark);margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:all .15s}
+.onboarding-step:hover{border-color:var(--orange)}
+.onboarding-step.done{border-color:var(--green);background:var(--green-light)}
+.onboarding-num{width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--white);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.onboarding-step.done .onboarding-num{background:var(--green)}
+/* HISTORIQUE */
+.hist-item{background:var(--cream);border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid var(--cream-dark);cursor:pointer;transition:all .15s}
+.hist-item:hover{border-color:var(--orange)}
+.hist-tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;margin-bottom:6px}
+.hist-preview{font-size:12px;color:var(--grey);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hist-detail{display:none;margin-top:10px;font-size:12px;white-space:pre-wrap;line-height:1.7;color:var(--black);max-height:260px;overflow-y:auto}
+/* WORD COUNT */
+.word-count-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px}
+.wc-ok{background:var(--green-light);color:#2E7D32}
+.wc-warn{background:var(--orange-light);color:var(--orange-dark)}
+.wc-bad{background:#FFEBEE;color:var(--red)}
+/* STORIES ROWS */
+.story-day{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--cream-dark);align-items:flex-start}
+.story-day:last-child{border-bottom:none}
+.story-day-num{font-size:10px;font-weight:700;color:var(--orange);width:28px;flex-shrink:0;margin-top:2px}
+.story-day-type{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0}
+.type-edu{background:#E3F2FD;color:#1565C0}
+.type-vente{background:var(--green-light);color:#2E7D32}
+.type-connect{background:#FCE4EC;color:#C62828}
+.story-day-text{font-size:12px;color:var(--black);line-height:1.5;flex:1}
+/* MODE SELECTOR */
+.mode-card{border-radius:10px;padding:12px 14px;cursor:pointer;text-align:center;transition:all .15s}
+.mode-card.active{border:1.5px solid var(--orange);background:var(--orange-light)}
+.mode-card.inactive{border:1.5px solid var(--cream-dark);background:var(--cream)}
+/* LOADING */
+.loading-box{text-align:center;padding:28px 0}
+
+/* METHODE */
+.jour-card{background:var(--white);border-radius:12px;padding:16px 18px;border:1.5px solid var(--cream-dark);margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .15s}
+.jour-card:hover,.jour-card.next{border-color:var(--orange)}
+.jour-card.done{border-color:var(--green);background:var(--green-light)}
+.jour-icon-b{width:42px;height:42px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px}
+.accord-item{background:var(--white);border-radius:10px;border:1px solid var(--cream-dark);margin-bottom:8px;overflow:hidden}
+.accord-head{padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--black)}
+.accord-body{padding:0 16px 14px;font-size:13px;color:var(--black);line-height:1.8;display:none;white-space:pre-line}
+.ex-bad{background:#FFF0F0;border-radius:8px;padding:10px 14px;margin:8px 0;border:1px solid #FFCDD2;font-size:12px;line-height:1.6;white-space:pre-line}
+.ex-good{background:var(--green-light);border-radius:8px;padding:10px 14px;margin:8px 0;border:1px solid #C8E6C9;font-size:12px;line-height:1.6;white-space:pre-line}
+.ex-tip{background:var(--orange-light);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--orange-dark);line-height:1.5}
+.err-block{background:var(--cream);border-radius:10px;padding:14px 16px;margin:12px 0}
+.err-item{display:flex;gap:8px;margin-bottom:6px;font-size:12px;line-height:1.5;align-items:flex-start}
+.pb-wrap{background:var(--cream-dark);border-radius:4px;height:6px;overflow:hidden;margin-bottom:6px}
+.pb-fill{height:100%;background:var(--orange);border-radius:4px;transition:width .4s}
+.q-tip-m{background:var(--orange-light);border:1px solid var(--orange);border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:12px;color:var(--orange-dark);line-height:1.5}
+
+/* BANQUE */
+.banque-item{background:var(--cream);border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid var(--cream-dark);transition:all .15s}
+.banque-item:hover{border-color:var(--orange)}
+.banque-title{font-size:13px;font-weight:700;color:var(--black);margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.banque-preview{font-size:12px;color:var(--grey);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:8px}
+.banque-full{display:none;margin-top:10px;font-size:12px;white-space:pre-wrap;line-height:1.7;color:var(--black);background:var(--white);border-radius:8px;padding:12px;border:1px solid var(--cream-dark);max-height:280px;overflow-y:auto}
+.banque-actions{display:flex;gap:6px;flex-wrap:wrap}
+.banque-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;background:rgba(232,148,10,.12);color:var(--orange);margin-bottom:6px}
+.var-map{background:var(--white);border-radius:10px;border:1px solid var(--cream-dark);padding:12px;margin:10px 0;font-size:12px}
+.var-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.var-orig{background:rgba(232,148,10,.15);color:var(--orange-dark);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}
+.var-arrow{color:var(--grey);font-size:12px}
+.var-val{font-size:12px;color:var(--black);font-weight:600;flex:1}
+.var-empty{color:var(--grey);font-style:italic}
+
+@media(max-width:480px){.hero h1{font-size:22px}.card{padding:16px 14px}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="header-dot"></div>
+    <div>
+      <div class="header-title">Chrono Insta Pro</div>
+      <div class="header-sub">Ton outil de contenu Instagram</div>
+    </div>
+  </div>
+  <div class="header-user" id="headerUser"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge">✦ Support officiel Chrono Insta Pro ✦</div>
+  <h1 id="heroTitle">Ton Instagram,<br><span>enfin un outil business.</span></h1>
+  <p class="hero-desc">Profil · Scripts · Planning · Hooks · Stories — tout en un.</p>
+</div>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('start',this)"><span class="tab-icon">🚀</span>Démarrer</button>
+    <button class="tab-btn" onclick="showTab('methode',this)"><span class="tab-icon">📚</span>Méthode</button>
+    <button class="tab-btn" onclick="showTab('profil',this)"><span class="tab-icon">🎨</span>Profil</button>
+    <button class="tab-btn" onclick="showTab('scripts',this)"><span class="tab-icon">✍️</span>Scripts</button>
+    <button class="tab-btn" onclick="showTab('planning',this)"><span class="tab-icon">📅</span>Planning</button>
+    <button class="tab-btn" onclick="showTab('hooks',this)"><span class="tab-icon">⚡</span>Hooks</button>
+    <button class="tab-btn" onclick="showTab('stories',this)"><span class="tab-icon">📱</span>Stories</button>
+    <button class="tab-btn" onclick="showTab('historique',this)"><span class="tab-icon">🗂️</span>Historique</button>
+    <button class="tab-btn" onclick="showTab('banque',this)"><span class="tab-icon">💎</span>Banque</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- METHODE -->
+<div id="tab-methode" class="tab-content">
+  <div class="page-title">La Méthode — 7 Jours</div>
+  <div class="page-sub">Mini-cours + Exercice guidé. Dans cet ordre, toujours.</div>
+  <div style="background:var(--white);border-radius:12px;padding:14px 18px;margin-bottom:20px;border:1px solid var(--cream-dark)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:12px;font-weight:700;color:var(--black)" id="mprog-label">0/7 jours complétés</span>
+      <span style="font-size:12px;color:var(--orange);font-weight:700" id="mprog-pct">0%</span>
+    </div>
+    <div class="pb-wrap"><div class="pb-fill" id="mprog-bar" style="width:0%"></div></div>
+  </div>
+  <div id="methode-list"></div>
+  <div id="methode-detail" style="display:none">
+    <button onclick="backToMethode()" style="padding:8px 16px;background:transparent;border:1.5px solid var(--cream-dark);border-radius:8px;font-size:12px;color:var(--grey);cursor:pointer;margin-bottom:20px;font-family:inherit">← Retour aux jours</button>
+    <div id="methode-dc"></div>
+  </div>
+</div>
+
+<!-- ═══ DÉMARRER (ONBOARDING) ═══ -->
+<div id="tab-start" class="tab-content active">
+  <div class="page-title">Par où commencer ?</div>
+  <div class="page-sub">4 étapes pour avoir un compte Instagram qui travaille pour toi. Dans l'ordre.</div>
+
+  <div class="onboarding-step" id="ob1" onclick="showTab('profil',null);setOb(1)">
+    <div class="onboarding-num" id="ob1-num">1</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--black);margin-bottom:4px">Remplis ton Profil de Marque</div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">Ton activité, ta cible, ton offre, ton ton. Fait une seule fois — utilisé partout. <strong style="color:var(--orange)">C'est la base de tout.</strong></div>
+    </div>
+  </div>
+
+  <div class="onboarding-step" id="ob2" onclick="showTab('scripts',null);setOb(2)">
+    <div class="onboarding-num" id="ob2-num">2</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--black);margin-bottom:4px">Génère tes premiers scripts</div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">Story, Carrousel, Réel ou Légende. Choisis ton format, ton objectif, ton énergie — l'IA écrit 3 scripts en 15 secondes.</div>
+    </div>
+  </div>
+
+  <div class="onboarding-step" id="ob3" onclick="showTab('planning',null);setOb(3)">
+    <div class="onboarding-num" id="ob3-num">3</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--black);margin-bottom:4px">Génère ton planning du mois</div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">Méthode Chrono (8h/mois) ou sur-mesure avec ta fréquence. Ton calendrier 4 semaines prêt en 20 secondes.</div>
+    </div>
+  </div>
+
+  <div class="onboarding-step" id="ob4" onclick="showTab('hooks',null);setOb(4)">
+    <div class="onboarding-num" id="ob4-num">4</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--black);margin-bottom:4px">Crée tes hooks & stories</div>
+      <div style="font-size:12px;color:var(--grey);line-height:1.5">10 hooks ultra-courts pour arrêter le scroll. Planning stories 30 jours intégré. Tout est là.</div>
+    </div>
+  </div>
+
+  <div class="card accent" style="margin-top:20px">
+    <div class="section-tag">✦ La règle des 8h/mois</div>
+    <p style="font-size:13px;color:var(--black);line-height:1.7">Tu n'as pas besoin de poster tous les jours. <strong>2 posts/semaine + 3 stories + 1 CTA ManyChat</strong> suffisent pour un Instagram qui génère des contacts qualifiés. L'outil fait le reste.</p>
+  </div>
+
+  <div id="savedAlert" style="display:none" class="alert-success">✓ Profil sauvegardé — rechargé automatiquement</div>
+</div>
+
+<!-- ═══ PROFIL ═══ -->
+<div id="tab-profil" class="tab-content">
+  <div class="page-title">Mon Profil de Marque</div>
+  <div class="page-sub">Remplis une seule fois. Tout s'adapte automatiquement.</div>
+
+  <div class="card">
+    <div class="section-tag">📌 Qui tu es & à qui tu parles</div>
+    <div class="field"><div class="lbl">Ton prénom</div><input type="text" id="p_prenom" placeholder="Ex : Sophie"></div>
+    <div class="field"><div class="lbl">Ton activité en 1 phrase</div><input type="text" id="p_activite" placeholder="Ex : Coach mindset pour femmes entrepreneures"></div>
+    <div class="field"><div class="lbl">Ton secteur</div><input type="text" id="p_secteur" placeholder="Ex : Coaching, bien-être, immobilier, artisan…"></div>
+    <div class="field"><div class="lbl">Ta cible précise</div><textarea id="p_cible" rows="2" placeholder="Ex : Femmes entrepreneures 30-45 ans, freelances ou coaches qui galèrent à vendre sur Instagram"></textarea></div>
+    <div class="field"><div class="lbl">La douleur principale de ta cible</div><textarea id="p_douleur" rows="2" placeholder="Ex : Elle poste dans le vide, voit ses concurrentes exploser sans comprendre pourquoi"></textarea></div>
+    <div class="field"><div class="lbl">La transformation que tu apportes</div><textarea id="p_transformation" rows="2" placeholder="Ex : De 0 client/mois à un Instagram qui génère des contacts qualifiés sans y passer 3h/jour"></textarea></div>
+    <div class="field"><div class="lbl">Ton compte Instagram <span class="lbl-hint">— optionnel</span></div><input type="text" id="p_compte" placeholder="@toncompte"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-tag">🎨 Identité visuelle</div>
+    <div class="field">
+      <div class="lbl">Mes 3 couleurs de marque</div>
+      <div class="color-row">
+        <div class="color-item"><input type="color" id="p_c1" value="#E8940A"><label>Principale</label></div>
+        <div class="color-item"><input type="color" id="p_c2" value="#1A1A1A"><label>Secondaire</label></div>
+        <div class="color-item"><input type="color" id="p_c3" value="#F7F2EB"><label>Accent</label></div>
+        <div style="display:flex;gap:6px;margin-left:8px">
+          <div class="color-swatch" id="sw1" style="background:#E8940A"></div>
+          <div class="color-swatch" id="sw2" style="background:#1A1A1A"></div>
+          <div class="color-swatch" id="sw3" style="background:#F7F2EB"></div>
+        </div>
+      </div>
+    </div>
+    <div class="field"><div class="lbl">Typographies</div><input type="text" id="p_typo" placeholder="Ex : Playfair Display pour les titres, Montserrat pour le texte"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-tag">🗣️ Ta voix unique</div>
+    <div class="field">
+      <div class="lbl">Ton ton de communication</div>
+      <div class="chips" id="chips-ton">
+        <div class="chip" onclick="selectChip('ton',this,'Direct &amp; cash')">Direct &amp; cash</div>
+        <div class="chip" onclick="selectChip('ton',this,'Chaleureux &amp; doux')">Chaleureux &amp; doux</div>
+        <div class="chip" onclick="selectChip('ton',this,'Rebelle &amp; sans filtre')">Rebelle &amp; sans filtre</div>
+        <div class="chip" onclick="selectChip('ton',this,'Inspirant &amp; motivant')">Inspirant &amp; motivant</div>
+        <div class="chip" onclick="selectChip('ton',this,'Humoristique &amp; décalé')">Humoristique &amp; décalé</div>
+      </div>
+      <input type="text" id="p_ton" placeholder="Ou décris ton ton en quelques mots…">
+    </div>
+    <div class="field"><div class="lbl">Ta phrase signature <span class="lbl-hint">— optionnel</span></div><input type="text" id="p_signature" placeholder="Ex : Le vrai, sans filtre."></div>
+  </div>
+
+  <div class="card">
+    <div class="section-tag">💰 Offre & ManyChat</div>
+    <div class="field"><div class="lbl">Ton offre principale</div><input type="text" id="p_offre" placeholder="Ex : Programme 8 semaines pour lancer son activité en ligne"></div>
+    <div class="field"><div class="lbl">Son prix <span class="lbl-hint">— optionnel</span></div><input type="text" id="p_prix" placeholder="Ex : 297€"></div>
+    <div class="field"><div class="lbl">Ton mot-clé ManyChat</div><input type="text" id="p_motcle" placeholder="Ex : GUIDE · STRATÉGIE · MÉTHODE"></div>
+  </div>
+
+  <div class="save-row">
+    <button class="btn btn-primary" onclick="saveProfil()" style="flex:1">💾 Sauvegarder mon profil</button>
+    <div class="save-badge" id="saveBadge">○ Non sauvegardé</div>
+  </div>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<div id="tab-scripts" class="tab-content">
+  <div class="page-title">Générateur de Scripts</div>
+  <div class="page-sub">L'IA génère 3 scripts directement ici — prêts à publier.</div>
+  <div id="scripts-alert" class="alert-warning" style="display:none">⚠️ Remplis d'abord ton Profil de Marque pour des scripts vraiment personnalisés !</div>
+  <div id="scripts-profil-ok" class="alert-success" style="display:none">✓ Profil chargé</div>
+
+  <div class="card">
+    <div class="lbl">Format</div>
+    <div class="chips">
+      <div class="chip" onclick="selectChip('format',this,'Story')">📱 Story</div>
+      <div class="chip" onclick="selectChip('format',this,'Carrousel')">🎠 Carrousel</div>
+      <div class="chip" onclick="selectChip('format',this,'Réel')">🎬 Réel</div>
+      <div class="chip" onclick="selectChip('format',this,'Légende')">✍️ Légende</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Objectif</div>
+    <div class="chips">
+      <div class="chip" onclick="selectChip('type',this,'Connexion')">❤️ Connexion</div>
+      <div class="chip" onclick="selectChip('type',this,'Éducatif')">🎓 Éducatif</div>
+      <div class="chip" onclick="selectChip('type',this,'Vente')">💰 Vente</div>
+      <div class="chip" onclick="selectChip('type',this,'Storytelling')">✨ Storytelling</div>
+      <div class="chip" onclick="selectChip('type',this,'Engagement')">💬 Engagement</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Ton énergie du moment</div>
+    <div class="chips">
+      <div class="chip" onclick="selectChip('energie',this,'🔥 Motivée')">🔥 Motivée</div>
+      <div class="chip" onclick="selectChip('energie',this,'😮‍💨 Fatiguée')">😮‍💨 Fatiguée</div>
+      <div class="chip" onclick="selectChip('energie',this,'😤 En colère')">😤 En colère</div>
+      <div class="chip" onclick="selectChip('energie',this,'🌸 Douce')">🌸 Douce</div>
+      <div class="chip" onclick="selectChip('energie',this,'⚡ Rebelle')">⚡ Rebelle</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Format de tournage <span class="lbl-hint">— Réels uniquement</span></div>
+    <div class="chips">
+      <div class="chip" onclick="selectChip('tournage',this,'Face cam')">🎥 Face cam</div>
+      <div class="chip" onclick="selectChip('tournage',this,'Voix off')">🎙️ Voix off</div>
+      <div class="chip" onclick="selectChip('tournage',this,'Texte ecran')">✍️ Texte écran</div>
+      <div class="chip" onclick="selectChip('tournage',this,'Mixte')">🎬 Mixte</div>
+      <div class="chip" onclick="selectChip('tournage',this,'Non applicable')">— Sans vidéo</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Durée du contenu</div>
+    <div class="chips">
+      <div class="chip" onclick="selectChip('duree',this,'Court 7-15s')">⚡ Court 7-15s</div>
+      <div class="chip" onclick="selectChip('duree',this,'Moyen 15-30s')">▶️ Moyen 15-30s</div>
+      <div class="chip" onclick="selectChip('duree',this,'Long 30-60s')">🎬 Long 30-60s</div>
+      <div class="chip" onclick="selectChip('duree',this,'Long+ 60-90s')">🎞️ Long+ 60-90s</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Sujet précis <span class="lbl-hint">— optionnel mais recommandé</span></div>
+    <textarea id="s_sujet" rows="2" placeholder="Ex : La peur du jugement · Mon avant/après · Pourquoi j'ai failli tout arrêter…"></textarea>
+    <div style="height:16px"></div>
+    <button class="btn btn-primary" id="btnScript" onclick="genScript()" disabled data-label="✦ Générer mes 3 scripts avec l'IA">✦ Générer mes 3 scripts avec l'IA</button>
+    <p id="scriptHint" style="text-align:center;font-size:11px;color:var(--grey-light);margin-top:8px">Choisis un format, un objectif et ton énergie</p>
+  </div>
+
+  <div id="script-loading" class="loading-box" style="display:none">
+    <div style="font-size:28px;margin-bottom:8px">✨</div>
+    <div style="font-size:13px;color:var(--grey);font-weight:600">L'IA génère tes scripts…</div>
+    <div style="font-size:11px;color:var(--grey-light);margin-top:4px">10 à 20 secondes</div>
+  </div>
+  <div id="script-result" style="display:none" class="card accent">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--black)">✦ Ton prompt — à coller dans Claude</div>
+      <span style="font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase">claude.ai</span>
+    </div>
+    <div class="prompt-box" id="script-result-text"></div>
+    <div class="prompt-actions">
+      <button class="btn-copy" id="btnCopyScriptResult" onclick="copyResultText('script-result-text','btnCopyScriptResult')">📋 Copier</button>
+      <a href="https://claude.ai" target="_blank" style="flex:1;padding:11px 16px;font-size:12px;background:var(--black);color:var(--white);border-radius:8px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;font-family:inherit">Ouvrir Claude ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PLANNING ═══ -->
+<div id="tab-planning" class="tab-content">
+  <div class="page-title">Planning du Mois</div>
+  <div class="page-sub">Méthode Chrono ou sur-mesure — ton calendrier 4 semaines en 20 secondes.</div>
+  <div id="planning-alert" class="alert-warning" style="display:none">⚠️ Remplis d'abord ton Profil de Marque pour un planning personnalisé !</div>
+
+  <div class="card" style="padding:14px 16px">
+    <div class="lbl" style="margin-bottom:10px">Mode de planning</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div id="mode-chrono" class="mode-card active" onclick="setPlanningMode('chrono')">
+        <div style="font-size:18px;margin-bottom:4px">⚡</div>
+        <div style="font-size:11px;font-weight:700;color:var(--orange-dark)">Méthode Chrono</div>
+        <div style="font-size:10px;color:var(--grey);margin-top:2px">8h/mois · Structure éprouvée</div>
+      </div>
+      <div id="mode-custom" class="mode-card inactive" onclick="setPlanningMode('custom')">
+        <div style="font-size:18px;margin-bottom:4px">🎛️</div>
+        <div style="font-size:11px;font-weight:700;color:var(--black)">Sur-mesure</div>
+        <div style="font-size:10px;color:var(--grey);margin-top:2px">Je choisis ma fréquence</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="planning-chrono" class="card accent">
+    <div class="section-tag">✦ La structure Chrono Insta Pro</div>
+    <div class="planning-item"><span class="planning-icon">🔥</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">1 post viral / semaine</div><div style="font-size:11px;color:var(--grey)">Carrousel ou Réel — frustration, opinion ou tutoriel</div></div></div>
+    <div class="planning-item"><span class="planning-icon">❤️</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">1 post confiance / semaine</div><div style="font-size:11px;color:var(--grey)">Storytelling, témoignage ou coulisses</div></div></div>
+    <div class="planning-item"><span class="planning-icon">📱</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">3 à 5 stories / semaine</div><div style="font-size:11px;color:var(--grey)">Mix éducatif · connexion · vente</div></div></div>
+    <div class="planning-item" style="border:none;margin:0;padding:0"><span class="planning-icon">⚡</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">1 CTA ManyChat / semaine</div><div style="font-size:11px;color:var(--grey)">Transforme l'attention en contacts qualifiés</div></div></div>
+  </div>
+
+  <div id="planning-custom" style="display:none">
+    <div class="card">
+      <div class="section-tag">🎯 Mon objectif du mois</div>
+      <div class="chips" id="chips-objectif">
+        <div class="chip" onclick="selectChip('objectif',this,'Notoriété')">👀 Notoriété</div>
+        <div class="chip" onclick="selectChip('objectif',this,'Vendre mon offre')">💰 Vendre</div>
+        <div class="chip" onclick="selectChip('objectif',this,'Gagner des abonnés')">📈 Croissance</div>
+        <div class="chip" onclick="selectChip('objectif',this,'Fidéliser ma communauté')">❤️ Fidéliser</div>
+        <div class="chip" onclick="selectChip('objectif',this,'Lancer une offre')">🚀 Lancement</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-tag">📅 Ma fréquence</div>
+      <div class="field">
+        <div class="lbl">Posts feed / semaine — <span id="posts-val" style="color:var(--orange)">2</span></div>
+        <input type="range" id="range-posts" min="1" max="7" value="2" oninput="updateRange('posts')" style="width:100%;accent-color:var(--orange);margin:6px 0">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--grey)"><span>1/sem</span><span>7/sem</span></div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <div class="lbl">Stories / semaine — <span id="stories-val" style="color:var(--orange)">3</span></div>
+        <input type="range" id="range-stories" min="0" max="7" value="3" oninput="updateRange('stories')" style="width:100%;accent-color:var(--orange);margin:6px 0">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--grey)"><span>0</span><span>7/sem</span></div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <div class="lbl">Formats privilégiés</div>
+        <div class="chips" style="margin-top:6px">
+          <div class="chip" onclick="toggleFormat(this,'Carrousel')">🎠 Carrousel</div>
+          <div class="chip" onclick="toggleFormat(this,'Réel')">🎬 Réel</div>
+          <div class="chip" onclick="toggleFormat(this,'Photo')">📷 Photo</div>
+          <div class="chip" onclick="toggleFormat(this,'Texte')">✍️ Texte</div>
+        </div>
+      </div>
+      <div id="time-warning" style="display:none;padding:10px 14px;background:#FFF3E0;border:1px solid #FFB74D;border-radius:8px;font-size:11px;color:#E65100;line-height:1.6">
+        ⏱️ Avec ce rythme, prévois environ <strong id="time-estimate">+8h</strong>/mois. Au-delà de 8h, assure-toi que c'est tenable sur la durée.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <div class="lbl">Thème ou focus du mois <span class="lbl-hint">— optionnel</span></div>
+      <input type="text" id="planning-theme" placeholder="Ex : Lancement de mon programme · Mois spécial témoignages…">
+    </div>
+    <button class="btn btn-primary" id="btnPlanning" onclick="genPlanning()" data-label="📅 Générer mon planning">📅 Générer mon planning</button>
+  </div>
+
+  <div id="planning-loading" class="loading-box" style="display:none">
+    <div style="font-size:28px;margin-bottom:8px">📅</div>
+    <div style="font-size:13px;color:var(--grey);font-weight:600">L'IA construit ton planning…</div>
+    <div style="font-size:11px;color:var(--grey-light);margin-top:4px">15 à 20 secondes</div>
+  </div>
+  <div id="planning-result" style="display:none" class="card accent">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--black)">✦ Ton prompt planning — à coller dans Claude</div>
+      <span style="font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase">claude.ai</span>
+    </div>
+    <div class="prompt-box" id="planning-result-text"></div>
+    <div class="prompt-actions">
+      <button class="btn-copy" id="btnCopyPlanningResult" onclick="copyResultText('planning-result-text','btnCopyPlanningResult')">📋 Copier</button>
+      <a href="https://claude.ai" target="_blank" style="flex:1;padding:11px 16px;font-size:12px;background:var(--black);color:var(--white);border-radius:8px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;font-family:inherit">Ouvrir Claude ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOOKS ═══ -->
+<div id="tab-hooks" class="tab-content">
+  <div class="page-title">Bibliothèque de Hooks</div>
+  <div class="page-sub">10 hooks ultra-courts. 8 à 12 mots max. Plus court = plus fort.</div>
+  <div id="hooks-alert" class="alert-warning" style="display:none">⚠️ Remplis d'abord ton Profil de Marque pour des hooks vraiment personnalisés !</div>
+
+  <div class="card accent">
+    <div class="section-tag">✦ La règle d'or</div>
+    <p style="font-size:13px;color:var(--black);line-height:1.7">Tu as <strong>moins de 0,5 seconde</strong> pour arrêter le scroll. <strong>8 à 10 mots maximum</strong> — le choc, c'est la concision. Idéal : 8-9 mots.</p>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Type de hook</div>
+    <div id="hook-types">
+      <div class="hook-row" onclick="selectHookType(this,'Chiffré')"><span class="hook-row-title">Chiffré</span><span class="hook-row-ex">Ex : 7 erreurs qui coûtent tes clientes</span></div>
+      <div class="hook-row" onclick="selectHookType(this,'Opinion forte')"><span class="hook-row-title">Opinion forte</span><span class="hook-row-ex">Ex : Arrête de poster sans stratégie</span></div>
+      <div class="hook-row" onclick="selectHookType(this,'Contre-intuitif')"><span class="hook-row-title">Contre-intuitif</span><span class="hook-row-ex">Ex : Poste moins. Vends plus.</span></div>
+      <div class="hook-row" onclick="selectHookType(this,'Identification')"><span class="hook-row-title">Identification</span><span class="hook-row-ex">Ex : Tu postes. Personne ne réagit.</span></div>
+      <div class="hook-row" onclick="selectHookType(this,'Secret révélé')"><span class="hook-row-title">Secret révélé</span><span class="hook-row-ex">Ex : Ce que les 10k ne disent pas</span></div>
+      <div class="hook-row" onclick="selectHookType(this,'Storytelling')"><span class="hook-row-title">Storytelling</span><span class="hook-row-ex">Ex : Ce jour-là, tout a changé.</span></div>
+      <div class="hook-row" onclick="selectHookType(this,'Provocation')"><span class="hook-row-title">Provocation</span><span class="hook-row-ex">Ex : Tu utilises mal Instagram.</span></div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Sujet ou thème précis <span class="lbl-hint">— optionnel</span></div>
+    <textarea id="h_sujet" rows="2" placeholder="Ex : La peur de se montrer · Les erreurs de débutant…"></textarea>
+    <div style="height:8px"></div>
+    <!-- COMPTEUR DE MOTS EN TEMPS RÉEL -->
+    <div style="background:var(--cream);border-radius:8px;padding:10px 14px;margin-bottom:14px;border:1px solid var(--cream-dark)">
+      <div style="font-size:10px;font-weight:700;color:var(--black);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Teste ton hook ici</div>
+      <input type="text" id="hook-tester" placeholder="Tape ton hook ici pour compter les mots…" oninput="countWords(this)">
+      <div style="margin-top:6px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--grey)">Nombre de mots :</span>
+        <span id="wc-display" style="font-size:12px;font-weight:700;color:var(--grey)">0</span>
+        <span id="wc-badge" class="word-count-badge" style="display:none"></span>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnHook" onclick="genHooks()" disabled data-label="⚡ Générer 10 hooks avec l'IA">⚡ Générer 10 hooks avec l'IA</button>
+  </div>
+
+  <div id="hooks-loading" class="loading-box" style="display:none">
+    <div style="font-size:28px;margin-bottom:8px">⚡</div>
+    <div style="font-size:13px;color:var(--grey);font-weight:600">L'IA génère tes hooks…</div>
+    <div style="font-size:11px;color:var(--grey-light);margin-top:4px">10 à 15 secondes</div>
+  </div>
+  <div id="hooks-result" style="display:none" class="card accent">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--black)">✦ Ton prompt hooks — à coller dans Claude</div>
+      <span style="font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase">claude.ai</span>
+    </div>
+    <div class="prompt-box" id="hooks-result-text"></div>
+    <div class="prompt-actions">
+      <button class="btn-copy" id="btnCopyHooksResult" onclick="copyResultText('hooks-result-text','btnCopyHooksResult')">📋 Copier</button>
+      <a href="https://claude.ai" target="_blank" style="flex:1;padding:11px 16px;font-size:12px;background:var(--black);color:var(--white);border-radius:8px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;font-family:inherit">Ouvrir Claude ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STORIES ═══ -->
+<div id="tab-stories" class="tab-content">
+  <div class="page-title">Module Stories</div>
+  <div class="page-sub">Ton planning 30 jours de stories + générateur sur-mesure. Mix éducatif · connexion · vente.</div>
+
+  <div class="card accent">
+    <div class="section-tag">✦ Les 3 types de stories</div>
+    <div class="planning-item"><span class="planning-icon">🎓</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">Éducatives — 2-3x/semaine</div><div style="font-size:11px;color:var(--grey)">Expertise, conseils, astuces, mini-tutos</div></div></div>
+    <div class="planning-item"><span class="planning-icon">💰</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">Vente — 1-2x/semaine</div><div style="font-size:11px;color:var(--grey)">Offre, témoignages, avant/après, bénéfices</div></div></div>
+    <div class="planning-item" style="border:none;margin:0;padding:0"><span class="planning-icon">❤️</span><div><div style="font-size:12px;font-weight:700;color:var(--black);margin-bottom:2px">Connexion — 2-3x/semaine</div><div style="font-size:11px;color:var(--grey)">Q&A, sondages, coulisses, storytelling perso</div></div></div>
+  </div>
+
+  <!-- PLANNING 30 JOURS INTÉGRÉ -->
+  <div class="card">
+    <div class="section-tag">📅 Planning 30 jours — structure type</div>
+    <div id="stories-30j"></div>
+  </div>
+
+  <!-- GÉNÉRATEUR IA STORIES -->
+  <div class="card">
+    <div class="section-tag">✨ Générateur de stories IA</div>
+    <div class="lbl">Type de story à générer</div>
+    <div class="chips" id="chips-story-type">
+      <div class="chip" onclick="selectChip('storyType',this,'Éducative')">🎓 Éducative</div>
+      <div class="chip" onclick="selectChip('storyType',this,'Vente')">💰 Vente</div>
+      <div class="chip" onclick="selectChip('storyType',this,'Connexion')">❤️ Connexion</div>
+      <div class="chip" onclick="selectChip('storyType',this,'Storytelling')">✨ Storytelling</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Nombre de stories à générer</div>
+    <div class="chips">
+      <div class="chip" onclick="selectChip('storyNb',this,'3')">3 stories</div>
+      <div class="chip" onclick="selectChip('storyNb',this,'5')">5 stories</div>
+      <div class="chip" onclick="selectChip('storyNb',this,'7')">7 stories</div>
+    </div>
+    <div class="hr"></div>
+    <div class="lbl">Sujet précis <span class="lbl-hint">— optionnel</span></div>
+    <textarea id="story-sujet" rows="2" placeholder="Ex : Mon offre de coaching · Une erreur que je vois souvent · Une victoire client…"></textarea>
+    <div style="height:16px"></div>
+    <button class="btn btn-primary" id="btnStory" onclick="genStories()" disabled data-label="📱 Générer mes stories avec l'IA">📱 Générer mes stories avec l'IA</button>
+  </div>
+
+  <div id="story-loading" class="loading-box" style="display:none">
+    <div style="font-size:28px;margin-bottom:8px">📱</div>
+    <div style="font-size:13px;color:var(--grey);font-weight:600">L'IA génère tes stories…</div>
+    <div style="font-size:11px;color:var(--grey-light);margin-top:4px">10 à 15 secondes</div>
+  </div>
+  <div id="story-result" style="display:none" class="card accent">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--black)">✦ Ton prompt stories — à coller dans Claude</div>
+      <span style="font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase">claude.ai</span>
+    </div>
+    <div class="prompt-box" id="story-result-text"></div>
+    <div class="prompt-actions">
+      <button class="btn-copy" id="btnCopyStoryResult" onclick="copyResultText('story-result-text','btnCopyStoryResult')">📋 Copier</button>
+      <a href="https://claude.ai" target="_blank" style="flex:1;padding:11px 16px;font-size:12px;background:var(--black);color:var(--white);border-radius:8px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;font-family:inherit">Ouvrir Claude ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HISTORIQUE ═══ -->
+<div id="tab-historique" class="tab-content">
+  <div class="page-title">Historique</div>
+  <div class="page-sub">Tes 10 dernières générations sauvegardées automatiquement.</div>
+
+  <div id="hist-empty" class="card" style="text-align:center;padding:32px">
+    <div style="font-size:28px;margin-bottom:10px">🗂️</div>
+    <div style="font-size:13px;color:var(--grey);line-height:1.6">Aucune génération pour l'instant.<br>Génère ton premier script, planning ou hooks — il apparaîtra ici.</div>
+  </div>
+  <div id="hist-list"></div>
+
+  <div id="hist-clear-wrap" style="display:none;margin-top:8px">
+    <button onclick="clearHistory()" style="width:100%;padding:11px;background:transparent;border:1.5px solid var(--cream-dark);border-radius:10px;font-size:12px;color:var(--grey);cursor:pointer;font-family:system-ui,-apple-system,sans-serif">🗑️ Effacer l'historique</button>
+  </div>
+</div>
+
+
+<!-- ═══ BANQUE ═══ -->
+<div id="tab-banque" class="tab-content">
+  <div class="page-title">Banque de Scripts</div>
+  <div class="page-sub">Colle un prompt partagé — les <strong>[crochets]</strong> se remplissent automatiquement avec ton profil.</div>
+
+  <!-- Zone d'import prompt partagé -->
+  <div class="card accent">
+    <div class="section-tag">✦ Colle un prompt partagé ici</div>
+    <p style="font-size:12px;color:var(--grey);line-height:1.6;margin-bottom:12px">Tu as reçu un prompt en DM ou vu un script partagé sur Instagram ? Colle-le ici. L'outil remplace automatiquement les <span style="background:rgba(232,148,10,.15);color:var(--orange-dark);padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700">[crochets]</span> avec les infos de ton profil.</p>
+    <textarea id="banque-input" rows="6" placeholder="Colle ton prompt ici...
+
+Ex : Tu es une experte en [secteur]. Tu t'adresses à [cible]. Ton offre est [offre] à [prix]. Écris un post avec le ton [ton]..."></textarea>
+    <div style="margin:10px 0">
+      <div class="lbl">Titre pour ta banque <span class="lbl-hint">— optionnel</span></div>
+      <input type="text" id="banque-titre" placeholder="Ex : Hook viral coaching · Script vente · Storytelling…">
+    </div>
+    <button class="btn btn-primary" onclick="importerPrompt()" style="margin-top:4px">✦ Personnaliser avec mon profil</button>
+  </div>
+
+  <!-- Résultat de la personnalisation -->
+  <div id="banque-result" style="display:none" class="card accent">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:700;color:var(--black)">✦ Prompt personnalisé avec ton profil</div>
+      <span style="font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase">claude.ai</span>
+    </div>
+    <!-- Mapping des variables -->
+    <div id="banque-varmap" class="var-map" style="display:none">
+      <div style="font-size:10px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Variables remplacées automatiquement</div>
+      <div id="banque-vars"></div>
+    </div>
+    <div class="prompt-box" id="banque-prompt-text"></div>
+    <div class="prompt-actions">
+      <button class="btn-copy" id="btnCopyBanque" onclick="copyResultText('banque-prompt-text','btnCopyBanque')">📋 Copier</button>
+      <button class="btn btn-primary" onclick="sauvegarderDansBanque()" style="flex:1;padding:11px 16px;font-size:12px">💾 Sauvegarder dans ma banque</button>
+      <a href="https://claude.ai" target="_blank" style="padding:11px 18px;background:var(--black);color:var(--white);border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;display:flex;align-items:center;font-family:inherit">Claude ↗</a>
+    </div>
+  </div>
+
+  <!-- Bibliothèque sauvegardée -->
+  <div style="margin-top:20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div class="page-title" style="font-size:16px;margin-bottom:0">Ma Bibliothèque</div>
+      <div id="banque-count" style="font-size:11px;color:var(--grey)"></div>
+    </div>
+    <div id="banque-empty" class="card" style="text-align:center;padding:28px;display:none">
+      <div style="font-size:28px;margin-bottom:10px">💎</div>
+      <div style="font-size:13px;color:var(--grey);line-height:1.6">Ta banque est vide.<br>Importe ton premier prompt pour le sauvegarder ici.</div>
+    </div>
+    <div id="banque-list"></div>
+    <div id="banque-clear-wrap" style="display:none;margin-top:6px">
+      <button onclick="viderBanque()" style="width:100%;padding:10px;background:transparent;border:1.5px solid var(--cream-dark);border-radius:10px;font-size:12px;color:var(--grey);cursor:pointer;font-family:system-ui,-apple-system,sans-serif">🗑️ Vider la banque</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div style="text-align:center;padding:20px;font-size:11px;color:var(--grey);border-top:1px solid var(--cream-dark)">
+  <strong style="color:var(--orange)">Chrono Insta Pro</strong> · <strong style="color:var(--orange)">Perrine Chassang</strong> · <strong style="color:var(--orange)">@perrineetsestipsinsta</strong><br>
+  <span style="font-size:10px;color:var(--grey-light);margin-top:4px;display:block">L'IA au service de ta voix, pas à sa place.</span>
+</div>
+
+<script>
+// ─── STATE & STORAGE ──────────────────────────────────────────────────────────
+const state = { format:null, type:null, energie:null, ton:null, hookType:null, objectif:null, storyType:null, storyNb:null, tournage:null, duree:null };
+const KEY = 'chrono_insta_pro_v6';
+const HIST_KEY = 'chrono_hist_v6';
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  else {
+    const allBtns = document.querySelectorAll('.tab-btn');
+    const tabs = ['start','methode','profil','scripts','planning','hooks','stories','historique','banque'];
+    const idx = tabs.indexOf(id);
+    if (idx >= 0) allBtns[idx].classList.add('active');
+  }
+  checkProfil();
+}
+
+// ─── ONBOARDING ───────────────────────────────────────────────────────────────
+function setOb(n) {
+  const el = document.getElementById('ob' + n);
+  const num = document.getElementById('ob' + n + '-num');
+  if (el) el.classList.add('done');
+  if (num) num.textContent = '✓';
+}
+
+// ─── CHIPS ───────────────────────────────────────────────────────────────────
+function selectChip(group, el, value) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state[group] = value;
+  if (group === 'ton') document.getElementById('p_ton').value = value;
+  updateScriptBtn();
+  updateStoryBtn();
+}
+
+// ─── HOOK TYPE ────────────────────────────────────────────────────────────────
+function selectHookType(el, value) {
+  document.querySelectorAll('.hook-row').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  state.hookType = value;
+  document.getElementById('btnHook').disabled = false;
+}
+
+// ─── SCRIPT BTN ──────────────────────────────────────────────────────────────
+function updateScriptBtn() {
+  const ok = state.format && state.type && state.energie;
+  document.getElementById('btnScript').disabled = !ok;
+  document.getElementById('scriptHint').style.display = ok ? 'none' : 'block';
+}
+
+// ─── STORY BTN ───────────────────────────────────────────────────────────────
+function updateStoryBtn() {
+  const ok = state.storyType && state.storyNb;
+  document.getElementById('btnStory').disabled = !ok;
+}
+
+// ─── WORD COUNT ──────────────────────────────────────────────────────────────
+function countWords(input) {
+  const words = input.value.trim().split(/\s+/).filter(w => w.length > 0);
+  const count = input.value.trim() === '' ? 0 : words.length;
+  const display = document.getElementById('wc-display');
+  const badge = document.getElementById('wc-badge');
+  display.textContent = count;
+  display.style.color = count <= 10 ? '#2E7D32' : count <= 12 ? '#E8940A' : '#E53935';
+  if (count === 0) { badge.style.display = 'none'; return; }
+  badge.style.display = 'inline-block';
+  if (count <= 10) { badge.className = 'word-count-badge wc-ok'; badge.textContent = '✓ Parfait'; }
+  else if (count <= 12) { badge.className = 'word-count-badge wc-warn'; badge.textContent = '⚠ Un peu long'; }
+  else { badge.className = 'word-count-badge wc-bad'; badge.textContent = '✗ Trop long — coupe !'; }
+}
+
+// ─── PROFIL ──────────────────────────────────────────────────────────────────
+function getProfil() {
+  return {
+    prenom: document.getElementById('p_prenom').value,
+    activite: document.getElementById('p_activite').value,
+    secteur: document.getElementById('p_secteur').value,
+    cible: document.getElementById('p_cible').value,
+    douleur: document.getElementById('p_douleur').value,
+    transformation: document.getElementById('p_transformation').value,
+    compte: document.getElementById('p_compte').value,
+    c1: document.getElementById('p_c1').value,
+    c2: document.getElementById('p_c2').value,
+    c3: document.getElementById('p_c3').value,
+    typo: document.getElementById('p_typo').value,
+    ton: document.getElementById('p_ton').value,
+    signature: document.getElementById('p_signature').value,
+    offre: document.getElementById('p_offre').value,
+    prix: document.getElementById('p_prix').value,
+    motcle: document.getElementById('p_motcle').value,
+  };
+}
+
+function fillProfil(p) {
+  if (!p) return;
+  const map = { prenom:'p_prenom', activite:'p_activite', secteur:'p_secteur', cible:'p_cible', douleur:'p_douleur', transformation:'p_transformation', compte:'p_compte', typo:'p_typo', ton:'p_ton', signature:'p_signature', offre:'p_offre', prix:'p_prix', motcle:'p_motcle' };
+  Object.entries(map).forEach(([k,id]) => { if (p[k]) document.getElementById(id).value = p[k]; });
+  if (p.c1) { document.getElementById('p_c1').value = p.c1; document.getElementById('sw1').style.background = p.c1; }
+  if (p.c2) { document.getElementById('p_c2').value = p.c2; document.getElementById('sw2').style.background = p.c2; }
+  if (p.c3) { document.getElementById('p_c3').value = p.c3; document.getElementById('sw3').style.background = p.c3; }
+  if (p.prenom) {
+    document.getElementById('headerUser').textContent = '👋 ' + p.prenom;
+    document.getElementById('heroTitle').innerHTML = 'Bienvenue, <span style="color:var(--orange);font-style:italic">' + p.prenom + '</span> 🎉';
+  }
+}
+
+function saveProfil() {
+  const p = getProfil();
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {}
+  document.getElementById('savedAlert').style.display = 'flex';
+  document.getElementById('saveBadge').textContent = '✓ Sauvegardé';
+  document.getElementById('saveBadge').className = 'save-badge ok';
+  if (p.prenom) {
+    document.getElementById('headerUser').textContent = '👋 ' + p.prenom;
+    document.getElementById('heroTitle').innerHTML = 'Bienvenue, <span style="color:var(--orange);font-style:italic">' + p.prenom + '</span> 🎉';
+  }
+  checkProfil();
+  setOb(1);
+}
+
+function checkProfil() {
+  let p; try { const s = localStorage.getItem(KEY); p = s ? JSON.parse(s) : null; } catch { p = null; }
+  const ok = p && p.activite && p.cible;
+  ['scripts','planning','hooks','stories'].forEach(tab => {
+    const alert = document.getElementById(tab + '-alert');
+    const okEl = document.getElementById(tab + '-profil-ok');
+    if (alert) alert.style.display = ok ? 'none' : 'block';
+    if (okEl) { okEl.style.display = ok ? 'flex' : 'none'; if (ok) okEl.textContent = '✓ Profil chargé — ' + (p.prenom ? p.prenom + ' · ' : '') + p.activite; }
+  });
+}
+
+function getP() {
+  let p; try { const s = localStorage.getItem(KEY); p = s ? JSON.parse(s) : {}; } catch { p = {}; }
+  return p || {};
+}
+
+// ─── COLOR PICKERS ────────────────────────────────────────────────────────────
+['p_c1','p_c2','p_c3'].forEach((id,i) => {
+  document.getElementById(id).addEventListener('input', function() {
+    document.getElementById('sw' + (i+1)).style.background = this.value;
+  });
+});
+
+// ─── COPY ─────────────────────────────────────────────────────────────────────
+function copyResultText(textId, btnId) {
+  const text = document.getElementById(textId).textContent;
+  const btn = document.getElementById(btnId);
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); };
+  navigator.clipboard?.writeText(text).catch(fb) ?? fb();
+  const orig = btn.textContent;
+  btn.textContent = '✓ Copié !'; btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 3000);
+}
+
+// ─── HISTORIQUE ──────────────────────────────────────────────────────────────
+function getHistory() {
+  try { const s = localStorage.getItem(HIST_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
+}
+
+function saveToHistory(type, label, text) {
+  const hist = getHistory();
+  hist.unshift({ type, label, text, date: new Date().toLocaleDateString('fr-FR') });
+  if (hist.length > 10) hist.pop();
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); } catch {}
+  renderHistory();
+}
+
+const HIST_COLORS = { Scripts:'#E8940A', Planning:'#4CAF50', Hooks:'#1565C0', Stories:'#C62828' };
+
+function renderHistory() {
+  const hist = getHistory();
+  const list = document.getElementById('hist-list');
+  const empty = document.getElementById('hist-empty');
+  const clearWrap = document.getElementById('hist-clear-wrap');
+  if (!hist.length) { empty.style.display = 'block'; list.innerHTML = ''; clearWrap.style.display = 'none'; return; }
+  empty.style.display = 'none';
+  clearWrap.style.display = 'block';
+  list.innerHTML = hist.map((h, i) => `
+    <div class="hist-item" onclick="toggleHist(${i})">
+      <span class="hist-tag" style="background:${HIST_COLORS[h.type] || '#ccc'}22;color:${HIST_COLORS[h.type] || '#555'}">${h.type}</span>
+      <span style="font-size:10px;color:var(--grey);margin-left:6px">${h.date}</span>
+      <div class="hist-preview">${h.label}</div>
+      <div class="hist-detail" id="hd-${i}">${h.text}</div>
+      <div style="margin-top:8px;display:flex;gap:6px">
+        <button onclick="event.stopPropagation();copyHist(${i})" style="font-size:11px;padding:5px 12px;border:1px solid var(--cream-dark);border-radius:6px;background:var(--cream);cursor:pointer;font-family:inherit">📋 Copier</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleHist(i) {
+  const el = document.getElementById('hd-' + i);
+  if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+function copyHist(i) {
+  const hist = getHistory();
+  if (!hist[i]) return;
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = hist[i].text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); };
+  navigator.clipboard?.writeText(hist[i].text).catch(fb) ?? fb();
+}
+
+function clearHistory() {
+  if (confirm('Effacer tout l\'historique ?')) {
+    try { localStorage.removeItem(HIST_KEY); } catch {}
+    renderHistory();
+  }
+}
+
+// ─── PLANNING HELPERS ─────────────────────────────────────────────────────────
+let planningMode = 'chrono';
+const selectedFormats = new Set();
+
+function setPlanningMode(mode) {
+  planningMode = mode;
+  document.getElementById('planning-chrono').style.display = mode === 'chrono' ? 'block' : 'none';
+  document.getElementById('planning-custom').style.display = mode === 'custom' ? 'block' : 'none';
+  document.getElementById('mode-chrono').className = 'mode-card ' + (mode === 'chrono' ? 'active' : 'inactive');
+  document.getElementById('mode-custom').className = 'mode-card ' + (mode === 'custom' ? 'active' : 'inactive');
+}
+
+function updateRange(type) {
+  const val = document.getElementById('range-' + type).value;
+  document.getElementById(type + '-val').textContent = val;
+  const posts = parseInt(document.getElementById('range-posts').value);
+  const stories = parseInt(document.getElementById('range-stories').value);
+  const hours = Math.round((posts + stories) * 4 * 0.4);
+  const warn = document.getElementById('time-warning');
+  if (hours > 8) { document.getElementById('time-estimate').textContent = '~' + hours + 'h'; warn.style.display = 'block'; }
+  else warn.style.display = 'none';
+}
+
+function toggleFormat(el, fmt) {
+  if (selectedFormats.has(fmt)) { selectedFormats.delete(fmt); el.classList.remove('selected'); }
+  else { selectedFormats.add(fmt); el.classList.add('selected'); }
+}
+
+// ─── STORIES 30J RENDER ──────────────────────────────────────────────────────
+const STORIES_DATA = [
+  {j:1,type:'connect',t:'Idée reçue vs vérité'},
+  {j:2,type:'connect',t:'Moment authentique de ta journée'},
+  {j:3,type:'vente',t:'DM ou témoignage client reçu'},
+  {j:4,type:'connect',t:'Moment de honte / fail de la semaine'},
+  {j:5,type:'edu',t:'Mini challenge pour l\'audience'},
+  {j:6,type:'connect',t:'Coulisses / envers du décor'},
+  {j:7,type:'connect',t:'Top DM WTF reçus cette semaine'},
+  {j:8,type:'edu',t:'Astuce clé + mot-clé DM'},
+  {j:9,type:'edu',t:'Erreur courante à éviter'},
+  {j:10,type:'connect',t:'Observation du quotidien + leçon'},
+  {j:11,type:'vente',t:'Checklist de symptômes'},
+  {j:12,type:'edu',t:'STOP à [erreur courante]'},
+  {j:13,type:'vente',t:'Témoignage client avant/après'},
+  {j:14,type:'connect',t:'Moment de vie personnel léger'},
+  {j:15,type:'edu',t:'Leçon tirée d\'une activité quotidienne'},
+  {j:16,type:'connect',t:'Question à ton audience'},
+  {j:17,type:'connect',t:'Storytelling période de doute + déclic'},
+  {j:18,type:'edu',t:'Secret que personne ne connaît'},
+  {j:19,type:'vente',t:'Conseil rapide + lien vers offre'},
+  {j:20,type:'connect',t:'Citation inspirante + sondage'},
+  {j:21,type:'connect',t:'⏸ PAUSE — stories vides 24h'},
+  {j:22,type:'connect',t:'Challenge surmonté + leçon'},
+  {j:23,type:'connect',t:'Petite victoire à célébrer'},
+  {j:24,type:'connect',t:'Rituel quotidien + lien si pertinent'},
+  {j:25,type:'vente',t:'Frustration résolue + mot-clé DM'},
+  {j:26,type:'edu',t:'Hack simple qui améliore [problème]'},
+  {j:27,type:'vente',t:'Avant / Après client'},
+  {j:28,type:'edu',t:'Briser un mythe'},
+  {j:29,type:'edu',t:'Erreur répétée + apprentissage clé'},
+  {j:30,type:'vente',t:'Statistique marquante + lien offre'},
+];
+const TYPE_LABELS = { edu:'🎓 Éducatif', vente:'💰 Vente', connect:'❤️ Connexion' };
+const TYPE_CSS = { edu:'type-edu', vente:'type-vente', connect:'type-connect' };
+
+function renderStories30j() {
+  const container = document.getElementById('stories-30j');
+  container.innerHTML = STORIES_DATA.map(s => `
+    <div class="story-day">
+      <span class="story-day-num">J${s.j}</span>
+      <span class="story-day-type ${TYPE_CSS[s.type]}">${TYPE_LABELS[s.type]}</span>
+      <span class="story-day-text">${s.t}</span>
+    </div>`).join('');
+}
+
+// ─── FORMATS SCRIPTS ──────────────────────────────────────────────────────────
+const FMT = {
+  'Story': 'Séquence de slides numérotées. 1 message court par slide. Dernier slide = CTA avec mot-clé.',
+  'Carrousel': 'Slide 1 = Hook percutant (8-10 mots) → Slides 2-8 = 1 idée/slide → Slide 9 = Récap screenshotable → Slide 10 = CTA.',
+  'Réel': '4 phases : Hook (0-3s) / Contexte (3-8s) / Valeur (8-25s) / Chute + CTA.',
+  'Légende': 'Accroche 2 lignes max / Développement 3-4 phrases / CTA unique.',
+};
+
+// ─── APPEL IA ──────────────────────────────────────────────────────────────────
+function callClaude(prompt, resultId, btnId, loadingId, histType, histLabel) {
+  var btn = document.getElementById(btnId);
+  var result = document.getElementById(resultId);
+  var textEl = document.getElementById(resultId + '-text');
+  var loading = document.getElementById(loadingId);
+  if (loading) loading.style.display = 'none';
+  if (btn) btn.textContent = btn.getAttribute('data-label') || 'Générer';
+  if (textEl) textEl.textContent = prompt;
+  if (result) { result.style.display = 'block'; result.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  saveToHistory(histType, histLabel, prompt);
+}
+
+// ─── GÉNÉRATEURS ─────────────────────────────────────────────────────────────
+function genScript() {
+  const p = getP();
+  const motcle = p.motcle ? '\n- Mot-clé ManyChat : "' + p.motcle + '"' : '';
+  const offre = p.offre ? '\n- Offre : ' + p.offre + (p.prix ? ' à ' + p.prix : '') : '';
+  const sig = p.signature ? '\n- Phrase signature : "' + p.signature + '"' : '';
+  const suj = document.getElementById('s_sujet').value;
+
+  var tournageInfo = state.tournage && state.tournage !== 'Non applicable' ? '\n- Format tournage : ' + state.tournage : '';
+  var dureeInfo = state.duree ? '\n- Durée cible : ' + state.duree : '';
+  var tournageRegles = '';
+  if (state.tournage === 'Face cam') tournageRegles = '\n→ Script face cam : phrases courtes et naturelles, comme tu parlerais à une amie. Indique les pauses et regards caméra.';
+  else if (state.tournage === 'Voix off') tournageRegles = '\n→ Script voix off : phrases fluides à lire à voix haute. Indique ce qui apparait à l ecran à chaque moment.';
+  else if (state.tournage === 'Texte ecran') tournageRegles = '\n→ Script texte écran : 1 phrase max par slide, ultra-courte, ultra-percutante. Indique la durée d affichage.';
+  else if (state.tournage === 'Mixte') tournageRegles = '\n→ Script mixte : alterne face cam (humain, naturel) et texte écran (court, percutant). Indique clairement chaque partie.';
+
+  const prompt = `Tu es une experte en stratégie de contenu Instagram pour les entrepreneur·euses. Tu travailles avec la méthode Chrono Insta Pro.
+
+PROFIL :
+- Prénom : ${p.prenom || 'Non renseigné'}
+- Activité : ${p.activite || 'Non renseignée'}
+- Secteur : ${p.secteur || 'Non renseigné'}
+- Cible : ${p.cible || 'Non renseignée'}
+- Douleur : ${p.douleur || 'Non renseignée'}
+- Transformation : ${p.transformation || 'Non renseignée'}${offre}
+- Ton : ${p.ton || 'Humain, direct, chaleureux'}${sig}${motcle}
+
+DEMANDE :
+- Format : ${state.format}
+- Objectif : ${state.type}
+- Énergie : ${state.energie}` + tournageInfo + dureeInfo + `
+${suj ? '- Sujet : ' + suj : ''}
+
+FORMAT : ${FMT[state.format] || ''}
+
+RÈGLES :
+→ "tu" direct · hooks 8-10 mots max · jamais "Salut c'est [prénom], aujourd'hui…"
+→ Ton humain, chaleureux, zéro jargon · adapte à l'énergie : ${state.energie}
+→ [crochets] = à personnaliser · 3 scripts, 3 angles DIFFÉRENTS
+→ Instagram = outil business · jamais "amateur"` + tournageRegles + (state.duree ? `
+→ Longueur adaptée à la durée cible : ` + state.duree : '') + `
+
+Présente : SCRIPT 1 — [Titre] / SCRIPT 2 — [Titre] / SCRIPT 3 — [Titre]`;
+
+  const label = `${state.format} · ${state.type} · ${state.energie}${suj ? ' · ' + suj.substring(0,40) : ''}`;
+  callClaude(prompt, 'script-result', 'btnScript', 'script-loading', 'Scripts', label);
+  setOb(2);
+}
+
+function genPlanning() {
+  const p = getP();
+  const theme = document.getElementById('planning-theme').value;
+  let prompt;
+
+  if (planningMode === 'chrono') {
+    prompt = `Tu es une experte en stratégie Instagram. Planning éditorial selon la méthode Chrono Insta Pro — max 8h/mois.
+
+PROFIL :
+- Prénom : ${p.prenom || 'Non renseigné'}
+- Activité : ${p.activite || 'Non renseignée'}
+- Secteur : ${p.secteur || 'Non renseigné'}
+- Cible : ${p.cible || 'Non renseignée'}
+- Douleur : ${p.douleur || 'Non renseignée'}
+- Offre : ${p.offre || 'Non renseignée'}${p.prix ? ' à ' + p.prix : ''}
+- Mot-clé ManyChat : ${p.motcle || 'à définir'}
+- Ton : ${p.ton || 'humain et direct'}
+${theme ? '- Thème du mois : ' + theme : ''}
+
+STRUCTURE : 1 post viral + 1 post confiance + 3-5 stories + 1 CTA ManyChat par semaine.
+
+GÉNÈRE UN PLANNING 4 SEMAINES.
+Pour chaque semaine :
+→ Post viral : thème + format + hook (8-10 mots max)
+→ Post confiance : thème + angle émotionnel
+→ 3 idées stories (type + sujet)
+→ Émotion principale · Mot-clé ManyChat
+
+Termine par 3 conseils personnalisés pour ${p.prenom || 'cette personne'}.
+Format : SEMAINE 1 / SEMAINE 2 / SEMAINE 3 / SEMAINE 4 / CONSEILS`;
+  } else {
+    const posts = document.getElementById('range-posts').value;
+    const stories = document.getElementById('range-stories').value;
+    const objectif = state.objectif || 'non précisé';
+    const formats = selectedFormats.size > 0 ? [...selectedFormats].join(', ') : 'au choix';
+    prompt = `Tu es une experte en stratégie Instagram. Planning sur-mesure 4 semaines.
+
+PROFIL :
+- Prénom : ${p.prenom || 'Non renseigné'}
+- Activité : ${p.activite || 'Non renseignée'}
+- Cible : ${p.cible || 'Non renseignée'}
+- Offre : ${p.offre || 'Non renseignée'}${p.prix ? ' à ' + p.prix : ''}
+- Mot-clé : ${p.motcle || 'à définir'}
+- Ton : ${p.ton || 'humain'}
+${theme ? '- Thème du mois : ' + theme : ''}
+
+PARAMÈTRES :
+- Objectif : ${objectif}
+- Posts / semaine : ${posts}
+- Stories / semaine : ${stories}
+- Formats : ${formats}
+
+GÉNÈRE UN PLANNING 4 SEMAINES avec exactement ${posts} post(s) et ${stories} story(ies) par semaine.
+Pour chaque semaine :
+→ ${posts} post(s) : format, thème, hook (8-10 mots max), CTA
+→ ${stories} story(ies) : type + sujet
+→ Émotion alignée sur l'objectif : ${objectif}
+→ Mot-clé ManyChat
+
+Termine par 3 conseils pour tenir ce rythme.
+Format : SEMAINE 1 / SEMAINE 2 / SEMAINE 3 / SEMAINE 4 / CONSEILS`;
+  }
+
+  const label = `Mode ${planningMode === 'chrono' ? 'Chrono' : 'Sur-mesure'}${theme ? ' · ' + theme : ''}`;
+  callClaude(prompt, 'planning-result', 'btnPlanning', 'planning-loading', 'Planning', label);
+  setOb(3);
+}
+
+function genHooks() {
+  const p = getP();
+  const sujet = document.getElementById('h_sujet').value;
+
+  const prompt = `Tu es une experte en copywriting Instagram ultra-percutant. Génère 10 hooks courts et puissants.
+
+PROFIL :
+- Activité : ${p.activite || 'entrepreneur·euse'}
+- Secteur : ${p.secteur || 'non renseigné'}
+- Cible : ${p.cible || 'entrepreneurs'}
+- Douleur : ${p.douleur || 'non renseignée'}
+- Ton : ${p.ton || 'humain et direct'}
+
+TYPE : ${state.hookType}
+SUJET : ${sujet || 'libre selon le profil'}
+
+RÈGLES STRICTES :
+→ 8 à 12 mots MAXIMUM — idéal 8-9 mots
+→ Coupe tous les mots inutiles — le choc vient de la concision
+→ "tu" direct · humain · zéro jargon
+→ [crochets] = à personnaliser
+→ Instagram = outil business · jamais "amateur"
+→ Après chaque hook, indique le nombre de mots entre parenthèses : (8 mots)
+
+Numérote 1 à 10. Varie les angles et émotions.`;
+
+  const label = `${state.hookType}${sujet ? ' · ' + sujet.substring(0,40) : ''}`;
+  callClaude(prompt, 'hooks-result', 'btnHook', 'hooks-loading', 'Hooks', label);
+  setOb(4);
+}
+
+function genStories() {
+  const p = getP();
+  const sujet = document.getElementById('story-sujet').value;
+  const nb = state.storyNb || '3';
+
+  const prompt = `Tu es une experte en stratégie Instagram. Génère ${nb} stories ${state.storyType} pour Instagram, slide par slide.
+
+PROFIL :
+- Prénom : ${p.prenom || 'Non renseigné'}
+- Activité : ${p.activite || 'Non renseignée'}
+- Cible : ${p.cible || 'Non renseignée'}
+- Douleur : ${p.douleur || 'Non renseignée'}
+- Offre : ${p.offre || 'Non renseignée'}
+- Mot-clé ManyChat : ${p.motcle || 'à définir'}
+- Ton : ${p.ton || 'humain et direct'}
+${sujet ? '- Sujet : ' + sujet : ''}
+
+TYPE : ${state.storyType}
+
+STRUCTURE POUR CHAQUE STORY :
+→ Slide 1 : accroche forte (8-10 mots max)
+→ Slides 2-3 : développement concis
+→ Slide finale : CTA clair avec mot-clé ManyChat ou sticker engagement
+
+RÈGLES :
+→ "tu" · humain · zéro jargon
+→ 1 idée par slide
+→ Chaque story se suffit à elle-même
+→ Instagram = outil business
+
+Présente : STORY 1 / STORY 2 / STORY 3${nb > 3 ? ' / …' : ''}`;
+
+  const label = `${state.storyType} · ${nb} stories${sujet ? ' · ' + sujet.substring(0,40) : ''}`;
+  callClaude(prompt, 'story-result', 'btnStory', 'story-loading', 'Stories', label);
+}
+
+const JOURS_META = [{"key":"jour1","num":1,"titre":"Instagram, outil business","icon":"📱","intro":"Avant de poster, comprends pourquoi tu es là. Pas pour les likes. Pour convertir de l'attention en argent.","sections":[{"t":"Le changement de posture","c":"La majorité des solopreneurs utilisent Instagram comme un réseau social. Résultat : des heures investies, peu de retours.\n\nLa posture business : tu arrives avec un objectif précis, une offre définie, et une stratégie pour convertir tes abonnées en clientes."},{"t":"Les 3 seules choses qui comptent","c":"1. Attirer les bonnes personnes\n2. Créer de la confiance rapidement\n3. Convertir cette confiance en vente\n\nTout le reste — likes, abonnés, fréquence — est un moyen. Jamais une fin."},{"t":"Exemple concret","bad":"Je veux plus de visibilité et toucher plus de monde.","good":"Je veux 4 prises de contact par semaine pour mon coaching à 297€ via ManyChat sur mes Reels.","tip":"La 2e formulation te donne un filtre pour chaque décision."},{"t":"La règle des 8h/mois","c":"8 heures par mois maximum. Une solopreneuse qui passe 3h/jour sur Instagram est une créatrice de contenu non rémunérée.\n\nL'objectif : un système, pas une présence permanente."}],"erreurs":["Poster sans objectif défini","Confondre engagement et chiffre d'affaires","Attendre 1000 abonnés pour vendre","Croire que la fréquence remplace la stratégie"],"conseil":"Demande-toi honnêtement : est-ce que je traite Instagram comme un outil business ou comme un journal intime public ?","questions":[{"id":"j1q1","q":"Pourquoi tu utilises Instagram pour ton activité ?","ph":"Ex : Trouver des clientes, me faire connaître… Sois honnête.","tip":"Ton point de départ honnête."},{"id":"j1q2","q":"Quel résultat CONCRET tu attends dans 3 mois ?","ph":"Ex : 5 clientes/mois, vendre ma formation, 10 DM qualifiés/semaine…","tip":"Un seul résultat. Précis. Mesurable."},{"id":"j1q3","q":"Ce qui te bloque le plus sur Instagram en ce moment ?","ph":"Ex : Je sais pas quoi poster, pas le temps, pas de résultats…","tip":"Nomme le vrai blocage."}]},{"key":"jour2","num":2,"titre":"Définir ta cible avec précision","icon":"🎯","intro":"Plus tu parles à tout le monde, moins tu touches quelqu'un. Voici comment définir une cible précise qui convertit.","sections":[{"t":"Pourquoi la précision surpasse la portée","c":"Un message ultra-ciblé crée une reconnaissance immédiate — la personne se dit 'c'est exactement MOI'. Un message flou glisse sans accrocher."},{"t":"Les 3 niveaux de compréhension","c":"Niveau 1 : démographique (âge, situation). Utile mais insuffisant.\n\nNiveau 2 : psychographique (peurs, frustrations). Intéressant.\n\nNiveau 3 : intime (ce qu'elle se dit à 3h du matin). C'est là que tu vends."},{"t":"Exemple : 3 niveaux","bad":"Niveau 1 : Femmes entrepreneures 30-45 ans","good":"Niveau 3 : Elle a lancé il y a 18 mois. Aucune vente directe venue d'Instagram. La nuit elle se demande si elle n'aurait pas dû rester salariée.","tip":"Qui répond à ce niveau 3 génère immédiatement de la confiance."},{"t":"Parler à une seule personne réelle","c":"Pense à une vraie personne — une ancienne cliente, toi il y a 2 ans. Donne-lui un prénom. Écris pour elle."}],"erreurs":["Définir sa cible par ce qu'elle est plutôt que ce qu'elle ressent","Avoir peur de réduire son audience","Utiliser son propre vocabulaire au lieu de celui de sa cible"],"conseil":"Écris avec les mots de ta cible, pas les tiens.","questions":[{"id":"j2q1","q":"Décris ta cliente idéale en détail","ph":"Son âge, sa situation, où elle en est. Pense à une vraie personne.","tip":"Plus c'est précis, plus tes posts créent la reconnaissance."},{"id":"j2q2","q":"Quelle est sa frustration principale avec Instagram ?","ph":"Avec SES mots. Ex : Je poste tous les jours et personne me voit.","tip":"Ses mots à elle, pas les tiens."},{"id":"j2q3","q":"Sa peur profonde — ce qu'elle se dit à 3h du matin ?","ph":"Ex : Et si je n'avais pas ce qu'il faut ?","tip":"Le niveau 3. Celui qui fait vraiment vendre."},{"id":"j2q4","q":"Quelle transformation concrète tu lui apportes ?","ph":"De [situation A] à [situation B] en [temps].","tip":"Avant/après précis."}]},{"key":"jour3","num":3,"titre":"Identité visuelle — reconnue en 0,3s","icon":"🎨","intro":"Ton identité visuelle dit tout avant même qu'on lise un mot.","sections":[{"t":"Pourquoi la cohérence génère de la confiance","c":"Le cerveau décide en 50ms si quelque chose inspire confiance. Sur Instagram, cette décision est visuelle.\n\nUne identité cohérente = reconnaissance, confiance, vente."},{"t":"Les 3 éléments clés","c":"1. Palette couleurs (2-3 max, utilisées partout)\n2. Typographie (1-2 polices)\n3. Style visuel (épuré ? chaleureux ? dynamique ?)"},{"t":"Psychologie des couleurs","bad":"Choisir ses couleurs parce qu'elles sont jolies","good":"Orange = énergie, action\nNoir + crème = autorité, luxe\nVert sauge = bien-être, naturel\nBleu marine + or = expertise, premium","tip":"Question clé : quelle émotion je veux créer chez ma cible ?"},{"t":"Le test du scroll rapide","c":"Fais défiler ton feed à toute vitesse. On reconnaît tes posts parmi tous les autres ?\n\nObjectif : être reconnaissable sans lire le nom."}],"erreurs":["Changer de palette tous les mois","6 couleurs sur le même post","Traiter l'identité visuelle comme optionnelle"],"conseil":"Regarde 3 comptes que tu admires. Note ce que leurs couleurs te font ressentir.","questions":[{"id":"j3q1","q":"Comment tu veux que les gens se SENTENT en voyant ton compte ?","ph":"Ex : Rassurées, motivées, en confiance, boostées…","tip":"L'émotion guide tout."},{"id":"j3q2","q":"3 comptes Instagram que tu trouves cohérents","ph":"@compte1 — ce que j'aime : …\n@compte2 — …\n@compte3 — …","tip":"Pas forcément dans ton secteur."},{"id":"j3q3","q":"3 à 5 mots qui décrivent ton style visuel idéal","ph":"Ex : Épuré + chaud + pro","tip":"Ces mots deviennent ton filtre Canva quotidien."}]},{"key":"jour4","num":4,"titre":"Ta voix unique — irremplaçable","icon":"🗣️","intro":"Ta voix, ta façon de voir les choses — personne d'autre ne l'a. C'est ton seul avantage concurrentiel durable.","sections":[{"t":"Qu'est-ce que la voix éditoriale ?","c":"Ta voix = ton point de vue sur ton secteur + ton expérience vécue + ta façon naturelle de parler + ce qui t'agace ou t'enthousiasme.\n\nQuand ces 4 éléments se combinent, tu deviens reconnaissable."},{"t":"Le test de la cafète","c":"Imagine que tu expliques ton sujet à une amie. Comment tu parles ? Tu t'énerves ? Tu prends des exemples du quotidien ?\n\nC'est ta voix naturelle. Mets-la dans tes posts."},{"t":"Exemples de voix distinctes","bad":"Voix générique : Pour développer ton Instagram, il faut être régulière et apporter de la valeur.","good":"Voix cash : Poste tous les jours pendant 6 mois et toujours rien ? C'est pas la régularité le problème.\n\nVoix rebelle : La régularité sans stratégie, c'est du burnout organisé.","tip":"Même info, 2 voix totalement différentes. Laquelle résonne ?"},{"t":"Ta phrase signature","c":"Elle doit résumer ta conviction profonde et différencier ton approche.\n\nExemples : L'authenticité est une stratégie. · Vendre, c'est servir. · Le vrai, sans filtre."}],"erreurs":["Copier le ton d'une concurrente","Se forcer à être professionnelle au détriment du naturel","Changer de voix selon le format"],"conseil":"Lis tes anciens messages WhatsApp quand tu expliques ton sujet à une amie. Cette écriture-là, c'est ta vraie voix.","questions":[{"id":"j4q1","q":"Comment tu parles naturellement quand tu expliques ton sujet ?","ph":"Directe ? Douce ? Avec humour ? Avec des exemples du quotidien ?","tip":"Conversation de café, pas un post Instagram."},{"id":"j4q2","q":"Ce que tu penses vraiment de ton secteur que peu de gens disent ?","ph":"Ce qui t'agace · Ce qu'on dit trop / pas assez…","tip":"Ton opinion tranchée. Pas ce qu'il faut dire."},{"id":"j4q3","q":"Quelle partie de ton histoire résonne le plus avec ta cible ?","ph":"Le moment de bascule · La galère traversée…","tip":"Pas forcément le plus dramatique."},{"id":"j4q4","q":"Écris 3 versions de ta phrase signature","ph":"Option 1 : …\nOption 2 : …\nOption 3 : …","tip":"Lis-les à voix haute. Celle qui sonne le plus comme toi."}]},{"key":"jour5","num":5,"titre":"L'IA comme assistante éditoriale","icon":"⚡","intro":"L'IA peut écrire du contenu médiocre aussi vite qu'exceptionnel. La différence : la qualité de ce que tu lui donnes.","sections":[{"t":"Pourquoi l'IA produit du générique","c":"Quand tu demandes un post sur le burnout des entrepreneures, elle te donne la moyenne de tout ce qui a été écrit. Du contenu vu mille fois.\n\nPour sortir du générique : lui donner TON expérience, TON point de vue, TA cible précise."},{"t":"Structure d'un bon prompt","c":"1. Le CONTEXTE (qui tu es, ta cible)\n2. La TÂCHE précise (format, objectif)\n3. Le TON\n4. Les CONTRAINTES\n5. L'AMORCE\n\nC'est exactement ce que fait Chrono Insta Pro automatiquement."},{"t":"Exemple : deux niveaux de prompt","bad":"Écris un post Instagram sur la peur du jugement pour une coach.","good":"Tu es une experte en contenu Instagram. Écris un Réel pour Sophie, coach mindset 35-45 ans. Sa cible a peur d'être jugée. Ton : direct, chaleureux. Hook max 10 mots. CTA : écris COURAGE.","tip":"Le 2e prompt donne un résultat utilisable. Le 1er donne quelque chose à jeter."},{"t":"La règle d'or","c":"L'IA n'est pas là pour remplacer ta voix. Elle est là pour :\n- Te donner une 1re version à retravailler\n- Te débloquer face à l'écran vide\n- Générer 5 angles parmi lesquels tu choisis\n- Faire le travail répétitif"}],"erreurs":["Coller le résultat sans relire","Demander à l'IA d'inventer des anecdotes","Prompt générique = résultat générique","Oublier de préciser le ton"],"conseil":"Qu'est-ce qui t'a déçue la dernière fois que tu as utilisé l'IA ? Cette réponse te dit ce qui manquait dans ton prompt.","questions":[{"id":"j5q1","q":"T'as déjà utilisé l'IA pour du contenu ? Qu'est-ce qui s'est passé ?","ph":"Ex : Trop générique, trop formel, ça me ressemblait pas…","tip":"Cette réponse te dit ce qui manquait dans tes prompts."},{"id":"j5q2","q":"Sur quels types de contenus tu perds le plus de temps ?","ph":"Ex : Les légendes, trouver des idées, les stories…","tip":"C'est là que l'IA va te faire gagner le plus."},{"id":"j5q3","q":"Ta règle pour rester authentique dans ton contenu IA","ph":"Ex : Je relis à voix haute · J'ajoute toujours une anecdote perso…","tip":"L'IA propose, ton cerveau valide."}]},{"key":"jour6","num":6,"titre":"Bio, lien, ManyChat — convertir","icon":"🔧","intro":"Le meilleur contenu du monde ne convertit pas si ta bio est floue et tu n'as pas de CTA.","sections":[{"t":"La bio en 4 lignes","c":"3 secondes quand quelqu'un arrive. Sa question : est-ce que ce compte est fait pour moi ?\n\n1. Qui es-tu ? (3 mots)\n2. Pour qui ?\n3. Quel résultat ?\n4. Quoi faire maintenant ?"},{"t":"Exemple bio avant / après","bad":"Coach certifiée | Passionnée par le développement perso | Je t'aide à te dépasser","good":"Coach Instagram pour solopreneurs\nDe 'je poste dans le vide' à un compte qui vend\nÉcris MÉTHODE pour recevoir le guide gratuit","tip":"La version B dit immédiatement : pour qui, quoi, promesse, action."},{"t":"ManyChat en pratique","c":"Comment ça marche :\n1. Tu postes avec 'Écris CHRONO en commentaire'\n2. Quelqu'un écrit CHRONO\n3. ManyChat envoie automatiquement un DM\n\nRésultat : engagement boosté + contacts qualifiés en DM."},{"t":"Les mots-clés qui convertissent","c":"Courts (1 mot), liés à ta promesse, mémorisables, cohérents partout.\n\nExemples : MÉTHODE · GUIDE · CHRONO · COACHING"}],"erreurs":["Bio trop longue","Pas de CTA dans la bio","Changer de mot-clé à chaque post","Lien en bio vers une page générale"],"conseil":"Va sur ton profil maintenant. Lis ta bio comme si tu ne te connaissais pas. En 3 secondes tu saurais si ce compte est fait pour toi ?","questions":[{"id":"j6q1","q":"Écris 3 versions de ta bio Instagram","ph":"V1 : …\nV2 : …\nV3 : …\n\nRappel : Qui · Pour qui · Promesse · CTA","tip":"Lis à voix haute. La plus claire si on ne te connaît pas."},{"id":"j6q2","q":"Ton offre principale et son prix","ph":"Ex : Coaching Instagram 1:1 — 297€","tip":"Une seule offre. Celle à mettre en avant EN PRIORITÉ."},{"id":"j6q3","q":"Ton mot-clé ManyChat principal","ph":"Ex : GUIDE · MÉTHODE · CHRONO","tip":"1 mot. Mémorisable. Utilisé partout pendant 30 jours."}]},{"key":"jour7","num":7,"titre":"Les 10 vérités qui changent tout","icon":"🏆","intro":"Les leçons que j'aurais voulu recevoir au lieu de perdre 18 mois à tâtonner.","sections":[{"t":"Vérités 1 à 5","c":"1. L'algo n'est pas ton ennemi — ton manque de clarté l'est.\n\n2. Régularité sans stratégie = burnout organisé.\n\n3. Les témoignages vendent mieux que n'importe quel éducatif.\n\n4. Tu n'as pas besoin de 10k abonnés pour vendre.\n\n5. L'authenticité n'excuse pas le manque de stratégie."},{"t":"Vérités 6 à 10","c":"6. Vendre en stories est plus efficace qu'en posts.\n\n7. La peur du jugement est le plus grand saboteur.\n\n8. Un seul CTA par post — le même 30 jours.\n\n9. Contenu de valeur ne suffit pas — contexte de vente obligatoire.\n\n10. La meilleure stratégie c'est celle que tu appliques vraiment."},{"t":"Les 8h/mois en pratique","c":"Sem 1 : Planning + hooks (2h)\nSem 2 : 2 posts + 3 stories (2h)\nSem 3 : 2 posts + 3 stories (2h)\nSem 4 : Analyse + ajustement (2h)\n\nTotal : 8h. Un compte qui travaille pour toi."},{"t":"Ce qui différencie vraiment","c":"Pas la fréquence. Pas l'esthétique. Pas le nombre de followers.\n\nClarté de l'offre + précision de la cible + régularité du CTA.\n\nTu as maintenant tout ça. Maintenant : publie."}],"erreurs":["Attendre d'avoir tout compris avant de poster","Comparer sa croissance à des comptes avec 3 ans d'avance","Abandonner après 2 semaines","Ignorer ses statistiques"],"conseil":"Note le conseil qui te fait le plus réagir. C'est souvent là que se cache ton prochain levier.","questions":[{"id":"j7q1","q":"Quel conseil t'a le plus frappée ?","ph":"Lequel et pourquoi, dans ta situation actuelle.","tip":"Ton prochain levier."},{"id":"j7q2","q":"Le premier post que tu vas publier cette semaine","ph":"Sujet, format, angle, hook envisagé.","tip":"Un seul post. Cette semaine. Commit ici."},{"id":"j7q3","q":"Ta plus grande résistance à ce stade","ph":"Ce qui te freine encore…","tip":"Nommer la résistance c'est déjà la réduire."}]}];
+
+const PROG_KEY = 'chrono_prog_v7';
+const REPONSES_KEY = 'chrono_rep_v7';
+var currentJour = null;
+var currentPhase = 'cours';
+var currentStep = 0;
+var openPhases = {};
+
+function loadProgress(){try{var s=localStorage.getItem(PROG_KEY);return s?JSON.parse(s):{}}catch(e){return{}}}
+function saveProgress(p){try{localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch(e){}}
+function loadReponses(){try{var s=localStorage.getItem(REPONSES_KEY);return s?JSON.parse(s):{}}catch(e){return{}}}
+function saveRep(id,val){var r=loadReponses();r[id]=val;try{localStorage.setItem(REPONSES_KEY,JSON.stringify(r))}catch(e){}}
+
+function renderMethodeList(){
+  var prog=loadProgress();
+  var done=Object.values(prog).filter(Boolean).length;
+  var el=document.getElementById('mprog-label');if(el)el.textContent=done+'/7 jours complétés';
+  el=document.getElementById('mprog-pct');if(el)el.textContent=Math.round((done/7)*100)+'%';
+  el=document.getElementById('mprog-bar');if(el)el.style.width=((done/7)*100)+'%';
+  var list=document.getElementById('methode-list');if(!list)return;
+  var html='';
+  for(var i=0;i<JOURS_META.length;i++){
+    var j=JOURS_META[i];
+    var isDone=!!prog[j.key];
+    var isNext=!isDone&&(i===0||!!prog[JOURS_META[i-1].key]);
+    var bg=isDone?'var(--green-light)':isNext?'var(--orange-light)':'var(--white)';
+    var bc=isDone?'var(--green)':isNext?'var(--orange)':'var(--cream-dark)';
+    var ib=isDone?'var(--green)':isNext?'var(--orange)':'var(--cream)';
+    var ic=(isDone||isNext)?'var(--white)':'var(--black)';
+    var status=isDone?'Complété':isNext?'A faire maintenant':'Jour '+j.num;
+    var sc=isDone?'var(--green)':isNext?'var(--orange)':'var(--grey)';
+    var cls='jour-card'+(isDone?' done':isNext?' next':'');
+    html+='<div class="'+cls+'" onclick="openJour('+i+')" style="background:'+bg+';border-color:'+bc+'"><div class="jour-icon-b" style="background:'+ib+';color:'+ic+'">'+(isDone?'&#10003;':j.icon)+'</div><div style="flex:1"><div style="font-size:10px;font-weight:700;color:'+sc+';letter-spacing:1px;text-transform:uppercase;margin-bottom:2px">'+status+'</div><div style="font-size:14px;font-weight:700;color:var(--black)">'+j.titre+'</div><div style="font-size:11px;color:var(--grey);margin-top:2px">Mini-cours + Exercice</div></div><div style="font-size:18px;color:var(--grey-light)">&#8250;</div></div>';
+  }
+  list.innerHTML=html;
+}
+
+function openJour(idx){
+  currentJour=JOURS_META[idx];currentPhase='cours';currentStep=0;
+  var list=document.getElementById('methode-list');if(list)list.style.display='none';
+  var prog=document.getElementById('mprog-label');
+  if(prog&&prog.parentElement&&prog.parentElement.parentElement)prog.parentElement.parentElement.style.display='none';
+  var detail=document.getElementById('methode-detail');if(detail)detail.style.display='block';
+  renderJourDetail();
+}
+
+function backToMethode(){
+  currentJour=null;
+  var list=document.getElementById('methode-list');if(list)list.style.display='block';
+  var prog=document.getElementById('mprog-label');
+  if(prog&&prog.parentElement&&prog.parentElement.parentElement)prog.parentElement.parentElement.style.display='block';
+  var detail=document.getElementById('methode-detail');if(detail)detail.style.display='none';
+  renderMethodeList();
+}
+
+function toggleAccord(key){
+  openPhases[key]=!openPhases[key];
+  var el=document.getElementById('ab-'+key);if(el)el.style.display=openPhases[key]?'block':'none';
+  var ar=document.getElementById('aa-'+key);if(ar)ar.textContent=openPhases[key]?'−':'+';
+}
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderJourDetail(){
+  var j=currentJour;if(!j)return;
+  var c=document.getElementById('methode-dc');if(!c)return;
+  if(currentPhase==='cours'){
+    var sh='';
+    for(var i=0;i<j.sections.length;i++){
+      var s=j.sections[i];var key=j.key+i;
+      var body='';
+      if(s.c)body+='<div style="white-space:pre-line">'+esc(s.c)+'</div>';
+      if(s.bad)body+='<div class="ex-bad"><div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:6px">Ce qu on fait souvent</div>'+esc(s.bad)+'</div>';
+      if(s.good)body+='<div class="ex-good"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;margin-bottom:6px">Ce qui fonctionne</div>'+esc(s.good)+'</div>';
+      if(s.tip)body+='<div class="ex-tip">'+esc(s.tip)+'</div>';
+      sh+='<div class="accord-item"><div class="accord-head" onclick="toggleAccord(\''+key+'\')"><span>'+esc(s.t)+'</span><span id="aa-'+key+'" style="color:var(--orange);font-weight:700;font-size:16px">+</span></div><div class="accord-body" id="ab-'+key+'">'+body+'</div></div>';
+    }
+    var eh='';for(var k=0;k<j.erreurs.length;k++){eh+='<div class="err-item"><span style="color:var(--red);flex-shrink:0">&#10007;</span><span>'+esc(j.erreurs[k])+'</span></div>';}
+    c.innerHTML='<div style="background:var(--black);border-radius:14px;padding:20px;margin-bottom:20px"><div style="font-size:10px;font-weight:700;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Mini-cours - Jour '+j.num+'</div><div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:var(--white);line-height:1.3;margin-bottom:10px">'+esc(j.titre)+'</div><p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;margin:0">'+esc(j.intro)+'</p></div>'+sh+'<div class="err-block"><div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Erreurs frequentes</div>'+eh+'</div><div style="background:var(--black);border-radius:12px;padding:14px 16px;border:1px solid rgba(232,148,10,.3);margin-bottom:20px"><div style="font-size:10px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Avant l exercice</div><p style="font-size:13px;color:rgba(255,255,255,.85);line-height:1.7;margin:0;font-style:italic">'+esc(j.conseil)+'</p></div><button class="btn btn-primary" onclick="currentPhase=\'exercice\';currentStep=0;renderJourDetail()">Passer a l exercice</button>';
+  }else{renderExercice();}
+}
+
+function renderExercice(){
+  var j=currentJour;var c=document.getElementById('methode-dc');if(!c||!j)return;
+  var total=j.questions.length;var pct=Math.round((currentStep/(total+1))*100);var reps=loadReponses();
+  var pbHtml='<div class="pb-wrap" style="margin-bottom:16px"><div class="pb-fill" style="width:'+pct+'%"></div></div>';
+  if(currentStep===0){
+    c.innerHTML=pbHtml+'<div style="font-size:10px;font-weight:700;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">Maintenant, mets en pratique</div><div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:var(--black);line-height:1.3;margin-bottom:16px">'+esc(j.titre)+'</div><div style="background:var(--cream);border-radius:12px;padding:16px 18px;border-left:4px solid var(--orange);margin-bottom:24px"><p style="font-size:13px;color:var(--black);line-height:1.8;margin:0">'+esc(j.intro)+'</p></div><div style="display:flex;gap:10px"><button onclick="currentPhase=\'cours\';renderJourDetail()" style="padding:12px 20px;background:transparent;border:1.5px solid var(--cream-dark);border-radius:10px;font-size:13px;color:var(--grey);cursor:pointer;font-family:inherit">Revoir le cours</button><button class="btn btn-primary" style="flex:1" onclick="currentStep=1;renderExercice()">Commencer</button></div>';
+  }else if(currentStep<=total){
+    var q=j.questions[currentStep-1];var val=reps[q.id]||'';var canNext=val.trim().length>10;
+    var backBtn=currentStep>1?'<button onclick="currentStep--;renderExercice()" style="padding:12px 20px;background:transparent;border:1.5px solid var(--cream-dark);border-radius:10px;font-size:13px;color:var(--grey);cursor:pointer;font-family:inherit">Retour</button>':'';
+    var nxt=currentStep===total?'Terminer':'Suivant';
+    c.innerHTML=pbHtml+'<div style="font-size:11px;color:var(--grey);margin-bottom:8px">Question '+currentStep+' sur '+total+'</div><div style="font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--black);line-height:1.4;margin-bottom:12px">'+esc(q.q)+'</div>'+(q.tip?'<div class="q-tip-m">'+esc(q.tip)+'</div>':'')+'<textarea id="q-inp" rows="4" style="width:100%;padding:11px 14px;border:1.5px solid var(--cream-dark);border-radius:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;color:var(--black);background:var(--cream);outline:none;box-sizing:border-box;resize:vertical;line-height:1.6" placeholder="'+esc(q.ph)+'" oninput="saveRep(\''+q.id+'\',this.value);var b=document.getElementById(\'qbtn\');if(b)b.disabled=this.value.trim().length<=10">'+esc(val)+'</textarea><div style="height:12px"></div><div style="display:flex;gap:10px">'+backBtn+'<button id="qbtn" class="btn btn-primary" style="flex:1" onclick="nextQ()" '+(canNext?'':'disabled')+'>'+nxt+'</button></div>'+(canNext?'':'<p style="text-align:center;font-size:11px;color:var(--grey-light);margin-top:8px">Ecris quelques mots pour continuer</p>');
+    setTimeout(function(){var t=document.getElementById('q-inp');if(t)t.focus();},80);
+  }else{
+    var rAll=loadReponses();var prog=loadProgress();prog[j.key]=true;saveProgress(prog);
+    var pd={};
+    if(j.key==='jour2'){if(rAll['j2q1'])pd.cible=rAll['j2q1'].substring(0,200);if(rAll['j2q2'])pd.douleur=rAll['j2q2'].substring(0,200);if(rAll['j2q4'])pd.transformation=rAll['j2q4'].substring(0,200);}
+    if(j.key==='jour4'){if(rAll['j4q1'])pd.ton=rAll['j4q1'].substring(0,100);if(rAll['j4q4'])pd.signature=rAll['j4q4'].split('\n')[0].substring(0,100);}
+    if(j.key==='jour6'){if(rAll['j6q2'])pd.offre=rAll['j6q2'].substring(0,100);if(rAll['j6q3'])pd.motcle=rAll['j6q3'].substring(0,30);}
+    if(Object.keys(pd).length>0){try{var ex=JSON.parse(localStorage.getItem('chrono_insta_pro_v6')||'{}');Object.assign(ex,pd);localStorage.setItem('chrono_insta_pro_v6',JSON.stringify(ex));fillProfil(ex);}catch(e){}}
+    var qhtml='';for(var qi=0;qi<j.questions.length;qi++){var qq=j.questions[qi];if(rAll[qq.id])qhtml+='<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:700;color:var(--black);margin-bottom:3px">'+esc(qq.q)+'</div><div style="font-size:12px;color:var(--grey);line-height:1.5">'+esc(rAll[qq.id])+'</div></div>';}
+    c.innerHTML='<div style="text-align:center;padding:20px 0"><div style="font-size:40px;margin-bottom:12px">&#9989;</div><div style="font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--black);margin-bottom:8px">Jour '+j.num+' termine !</div><p style="font-size:13px;color:var(--grey);line-height:1.7">'+(Object.keys(pd).length>0?'Tes reponses ont ete appliquees dans ton Profil.':'Maintenant utilise les generateurs.')+'</p></div><div style="background:var(--cream);border-radius:12px;padding:16px;margin-bottom:20px"><div style="font-size:11px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Tes reponses</div>'+qhtml+'</div><button class="btn btn-primary" onclick="backToMethode()">Retour aux jours</button>';
+  }
+}
+
+function nextQ(){currentStep++;renderExercice();}
+
+
+
+// ═══════════════════════════════════════════════════════════
+// BANQUE DE SCRIPTS
+// ═══════════════════════════════════════════════════════════
+var BANQUE_KEY = 'chrono_banque_v1';
+
+// Mapping des variables connues → champs du profil
+var VAR_MAP = {
+  // Activité
+  'ton activité': 'activite', 'ton activite': 'activite', 'activité': 'activite',
+  'activite': 'activite', 'activity': 'activite',
+  // Secteur
+  'ton secteur': 'secteur', 'secteur': 'secteur',
+  // Cible
+  'ta cible': 'cible', 'cible': 'cible', 'ton audience': 'cible', 'audience': 'cible',
+  'ta cliente idéale': 'cible', 'cliente idéale': 'cible',
+  // Douleur
+  'douleur': 'douleur', 'la douleur': 'douleur', 'problème': 'douleur',
+  'le problème de ta cible': 'douleur',
+  // Transformation
+  'transformation': 'transformation', 'ta transformation': 'transformation',
+  'résultat': 'transformation', 'le résultat': 'transformation',
+  // Offre
+  'ton offre': 'offre', 'offre': 'offre', 'ta formation': 'offre',
+  'ton programme': 'offre', 'programme': 'offre', 'formation': 'offre',
+  // Prix
+  'prix': 'prix', 'ton prix': 'prix', 'tarif': 'prix',
+  // Ton
+  'ton ton': 'ton', 'ton de communication': 'ton', 'style': 'ton', 'ton style': 'ton',
+  // Prénom
+  'prénom': 'prenom', 'ton prénom': 'prenom', 'prenom': 'prenom',
+  // Mot-clé
+  'mot-clé': 'motcle', 'mot clé': 'motcle', 'motcle': 'motcle', 'keyword': 'motcle',
+  // Compte
+  'compte instagram': 'compte', 'ton compte': 'compte', 'instagram': 'compte',
+  // Signature
+  'signature': 'signature', 'ta signature': 'signature', 'phrase signature': 'signature',
+};
+
+function getBanque() {
+  try { var s = localStorage.getItem(BANQUE_KEY); return s ? JSON.parse(s) : []; } catch(e) { return []; }
+}
+function setBanque(b) {
+  try { localStorage.setItem(BANQUE_KEY, JSON.stringify(b)); } catch(e) {}
+}
+
+function importerPrompt() {
+  var raw = document.getElementById('banque-input').value.trim();
+  if (!raw) { alert('Colle d abord un prompt.'); return; }
+
+  var p = getP();
+
+  // Détecter toutes les variables entre [crochets]
+  var regex = /\[([^\]]+)\]/g;
+  var matches = [];
+  var m;
+  while ((m = regex.exec(raw)) !== null) {
+    matches.push(m[1]);
+  }
+
+  // Dédupliquer
+  var uniqueVars = [];
+  matches.forEach(function(v) {
+    if (uniqueVars.indexOf(v) === -1) uniqueVars.push(v);
+  });
+
+  // Remplacer chaque variable par la valeur du profil
+  var result = raw;
+  var replacements = [];
+  uniqueVars.forEach(function(varName) {
+    var key = varName.toLowerCase().trim();
+    var profileField = VAR_MAP[key] || null;
+
+    // Recherche partielle si pas de match exact
+    if (!profileField) {
+      var keys = Object.keys(VAR_MAP);
+      for (var i = 0; i < keys.length; i++) {
+        if (key.includes(keys[i]) || keys[i].includes(key)) {
+          profileField = VAR_MAP[keys[i]];
+          break;
+        }
+      }
+    }
+
+    var value = profileField && p[profileField] ? p[profileField] : null;
+
+    if (value) {
+      result = result.split('[' + varName + ']').join(value);
+      replacements.push({ orig: varName, val: value, found: true });
+    } else {
+      replacements.push({ orig: varName, val: null, found: false });
+    }
+  });
+
+  // Afficher le résultat
+  document.getElementById('banque-prompt-text').textContent = result;
+  document.getElementById('banque-result').style.display = 'block';
+  document.getElementById('banque-result').scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+  // Afficher le mapping
+  if (replacements.length > 0) {
+    var html = '';
+    replacements.forEach(function(r) {
+      html += '<div class="var-row">';
+      html += '<span class="var-orig">[' + r.orig + ']</span>';
+      html += '<span class="var-arrow">→</span>';
+      if (r.found) {
+        html += '<span class="var-val">' + r.val.substring(0, 60) + (r.val.length > 60 ? '…' : '') + '</span>';
+      } else {
+        html += '<span class="var-val var-empty">Non trouvé dans ton profil — à remplir manuellement</span>';
+      }
+      html += '</div>';
+    });
+    document.getElementById('banque-vars').innerHTML = html;
+    document.getElementById('banque-varmap').style.display = 'block';
+  } else {
+    document.getElementById('banque-varmap').style.display = 'none';
+  }
+
+  // Stocker temporairement pour la sauvegarde
+  window._banquePending = {
+    titre: document.getElementById('banque-titre').value || 'Script du ' + new Date().toLocaleDateString('fr-FR'),
+    original: raw,
+    personnalise: result,
+    vars: replacements,
+    date: new Date().toLocaleDateString('fr-FR')
+  };
+}
+
+function sauvegarderDansBanque() {
+  if (!window._banquePending) return;
+  var banque = getBanque();
+  banque.unshift(window._banquePending);
+  if (banque.length > 50) banque.pop();
+  setBanque(banque);
+  window._banquePending = null;
+  document.getElementById('banque-titre').value = '';
+  document.getElementById('banque-input').value = '';
+  document.getElementById('banque-result').style.display = 'none';
+  renderBanque();
+  // Feedback
+  var btn = event.target;
+  btn.textContent = '✓ Sauvegardé !';
+  btn.style.background = 'var(--green)';
+  setTimeout(function(){ btn.textContent = '💾 Sauvegarder dans ma banque'; btn.style.background = ''; }, 2500);
+}
+
+function renderBanque() {
+  var banque = getBanque();
+  var list = document.getElementById('banque-list');
+  var empty = document.getElementById('banque-empty');
+  var clearWrap = document.getElementById('banque-clear-wrap');
+  var count = document.getElementById('banque-count');
+
+  count.textContent = banque.length + ' script' + (banque.length !== 1 ? 's' : '') + ' sauvegardé' + (banque.length !== 1 ? 's' : '');
+
+  if (!banque.length) {
+    empty.style.display = 'block';
+    list.innerHTML = '';
+    if (clearWrap) clearWrap.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  if (clearWrap) clearWrap.style.display = 'block';
+
+  list.innerHTML = banque.map(function(item, i) {
+    var nbVars = item.vars ? item.vars.filter(function(v){ return v.found; }).length : 0;
+    var nbTotal = item.vars ? item.vars.length : 0;
+    return '<div class="banque-item">' +
+      '<div class="banque-tag">Script</div> ' +
+      '<span style="font-size:10px;color:var(--grey)">' + item.date + '</span>' +
+      '<div class="banque-title">' +
+        '<span>' + item.titre + '</span>' +
+        (nbTotal > 0 ? '<span style="font-size:10px;color:var(--green);font-weight:700">' + nbVars + '/' + nbTotal + ' variables remplies</span>' : '') +
+      '</div>' +
+      '<div class="banque-preview">' + item.personnalise + '</div>' +
+      '<div class="banque-full" id="bf-'+i+'">' + item.personnalise + '</div>' +
+      '<div class="banque-actions">' +
+        '<button onclick="toggleBanqueItem('+i+')" style="padding:6px 12px;background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit" id="bfbtn-'+i+'">Voir tout</button>' +
+        '<button onclick="copierBanque('+i+')" style="padding:6px 12px;background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit" id="bcbtn-'+i+'">📋 Copier</button>' +
+        '<button onclick="utilisedansClaude('+i+')" style="padding:6px 12px;background:var(--black);color:var(--white);border:none;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Claude ↗</button>' +
+        '<button onclick="supprimerBanque('+i+')" style="padding:6px 12px;background:transparent;border:1.5px solid var(--cream-dark);border-radius:7px;font-size:11px;color:var(--grey);cursor:pointer;font-family:inherit">🗑️</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function toggleBanqueItem(i) {
+  var el = document.getElementById('bf-'+i);
+  var btn = document.getElementById('bfbtn-'+i);
+  if (!el) return;
+  var isOpen = el.style.display === 'block';
+  el.style.display = isOpen ? 'none' : 'block';
+  btn.textContent = isOpen ? 'Voir tout' : 'Réduire';
+}
+
+function copierBanque(i) {
+  var banque = getBanque();
+  if (!banque[i]) return;
+  var btn = document.getElementById('bcbtn-'+i);
+  var text = banque[i].personnalise;
+  var fb = function(){ var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(fb); else fb();
+  if (btn) { btn.textContent='✓ Copié !'; setTimeout(function(){ btn.textContent='📋 Copier'; }, 2500); }
+}
+
+function utilisedansClaude(i) {
+  copierBanque(i);
+  setTimeout(function(){ window.open('https://claude.ai','_blank'); }, 300);
+}
+
+function supprimerBanque(i) {
+  var banque = getBanque();
+  banque.splice(i, 1);
+  setBanque(banque);
+  renderBanque();
+}
+
+function viderBanque() {
+  if (confirm('Vider toute ta banque de scripts ?')) {
+    setBanque([]);
+    renderBanque();
+  }
+}
+
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+(function init() {
+  let p; try { const s = localStorage.getItem(KEY); p = s ? JSON.parse(s) : null; } catch { p = null; }
+  if (p) {
+    fillProfil(p);
+    document.getElementById('savedAlert').style.display = 'flex';
+    document.getElementById('saveBadge').textContent = '✓ Sauvegardé';
+    document.getElementById('saveBadge').className = 'save-badge ok';
+    if (p.activite) setOb(1);
+  }
+  checkProfil();
+  renderHistory();
+  renderStories30j();
+  renderMethodeList();
+  renderBanque();
+})();
+</script>
+
+<div id="pwa-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--black);border-top:2px solid var(--orange);padding:12px 16px;z-index:999;display:flex;align-items:center;gap:12px">
+  <div style="font-size:28px">📲</div>
+  <div style="flex:1">
+    <div style="font-size:12px;font-weight:700;color:var(--white)">Installer Chrono Insta Pro</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6)">Appuie sur <strong style="color:var(--orange)">⬆️ Partager</strong> puis <strong style="color:var(--orange)">"Sur l'écran d'accueil"</strong></div>
+  </div>
+  <button onclick="document.getElementById('pwa-banner').style.display='none'" style="background:transparent;border:none;color:rgba(255,255,255,.5);font-size:18px;cursor:pointer;padding:4px">✕</button>
+</div>
+
+<script>
+// Afficher la bannière iOS si pas encore installé
+(function() {
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.navigator.standalone === true;
+  var dismissed = localStorage.getItem('pwa_banner_dismissed');
+  if (isIOS && !isStandalone && !dismissed) {
+    document.getElementById('pwa-banner').style.display = 'flex';
+  }
+  document.getElementById('pwa-banner').querySelector('button').onclick = function() {
+    document.getElementById('pwa-banner').style.display = 'none';
+    localStorage.setItem('pwa_banner_dismissed', '1');
+  };
+})();
+</script>
+
+</body>
+</html>
